@@ -2,6 +2,7 @@
 \usepackage{graphicx} % Required for inserting images
 \usepackage[a4paper, margin=2cm]{geometry}
 \usepackage{xcolor}
+\usepackage{amsmath}
 \title{RT Experiment}
 \author{Leonardo Aielli, Michele Folli, Pietro Garavini}
 \date{November 2026}
@@ -13,8 +14,41 @@
 The aim of this work is to determine temperature dependence of the resistivity for 3 different materials: Germanium, Nickel and Copper. The different results show a linear relation for the two metals (\textcolor{red}{aggiungere le slopes?} Ni and Cu) and a linear, then exponential relation for the semiconductor (Ge) due to the characterization of the operating intrinsic or extrinsic regions.\par
 As a second objective, this work draws a comparison between two methods of obtaining values for the resistances, in particular 2-wire and 4-wire connection type, where the latter presents much more reliable results.
 \section{Introduction}
+For a homogeneous conductor of length $L$ and cross-section $S$, the resistance is
+\begin{equation}
+R = \rho\,\frac{L}{S}, \qquad \sigma = \frac{1}{\rho} = q\,n\,\mu ,
+\end{equation}
+where $\rho$ is the resistivity, $\sigma$ the conductivity, $n$ the carrier density, $q$ the carrier charge and $\mu$ the drift mobility. Since $R$ and $\rho$ differ only by a geometrical factor, the reduced quantities coincide: $R(T)/R(T_0) = \rho(T)/\rho(T_0)$.
 
-\section{Materials and Methods}
+\subsection{Metals}
+
+In metals $n$ is essentially constant (it equals the density of valence electrons), so the temperature dependence comes only from the mobility. The classical Drude model predicts $\mu \propto T^{-1/2}$, whereas in the quantum model the mean free path scales as $\lambda \propto T^{-1}$ (the scattering cross-section grows with the vibration energy $\propto kT$), giving $\mu \propto T^{-1}$ and hence
+\begin{equation}
+\rho \propto T .
+\end{equation}
+Near and above room temperature the resistance is therefore approximately linear in $T$:
+\begin{equation}
+R(t) = R_0\,(1+\beta t), \qquad \beta = \frac{\Delta R}{R_0\,\Delta T},
+\end{equation}
+where $R_0$ is the resistance at $300\,^\circ$K and $\beta$ is the temperature coefficient, independent of sample geometry. 
+
+\subsection{Doped semiconductors}
+
+In a doped semiconductor the carrier density also depends on temperature, giving two regimes.
+
+\paragraph{Extrinsic region} (low $T$). Here $n \approx N_d \gg n_i(T)$, with $N_d$ the donor concentration and $n_i$ the intrinsic carrier density. The density is constant and the behaviour is metal-like, dominated by the mobility:
+\begin{equation}
+R \propto T^{\alpha}, \qquad \alpha \approx 1.5  \text{for Ge},
+\end{equation}
+so $\ln R$ versus $\ln T$ is a straight line of slope $\alpha$.
+
+\paragraph{Intrinsic region} (high $T$). Thermally generated electron--hole pairs, $n_i \propto \exp[-E_g/(2kT)]$, dominate over the dopants ($n \approx p = n_i \gg N_d$). The exponential term overwhelms the weak $T$-dependence of the mobilities, so
+\begin{equation}
+R \propto \exp\!\left(\frac{E_g}{2kT}\right) \quad\Longrightarrow\quad \ln R = \text{const} + \frac{E_g}{2k}\,\frac{1}{T},
+\end{equation}
+with $k = 8.617\times10^{-5}$~eV/K. Since $E_g(T) \simeq E_g(0) + aT$, the slope of $\ln R$ versus $1/T$ gives $E_g(T{=}0)/(2k)$. The transition between the two regions increases with the dopant concentration, and the resistance has a maximum at the crossover.
+
+ \section{Materials and Methods}
 \subsection*{Experimental Apparatus}
 The three samples of Germanium, Nickel and Copper were incapsulated into a metal case and connected to a Control Unit. This device acts as a source of voltage
 and heat, in order to produce a current passing through the samples or to increase their temperature.\par

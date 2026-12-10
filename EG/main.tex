@@ -1,0 +1,390 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{siunitx}   % units (\SI, \si)
+\usepackage{float}     % [H] placement
+\usepackage{amssymb}   % \gtrsim, \lesssim
+\textwidth=450pt
+\oddsidemargin=0pt
+\titlespacing*{\section}
+{0pt}{10pt}{5pt}
+
+\graphicspath{{figure/}}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Spectroscopic measurement of the energy gap of germanium and silicon}} \\[0.3cm]
+    {\large \textbf{Aielli Leonardo, Folli Michele, Garavini Pietro}} \\[0.3cm]
+    {\large \textbf{02/12/2026}}
+\end{center}
+
+
+\begin{abstract}
+\noindent
+The room-temperature energy gap of germanium and silicon was measured through the internal
+photoelectric effect. Monochromatic light, selected by a reflection grating and modulated by a
+chopper, was sent onto the samples, and both the transmitted light (pyroelectric sensor) and the
+photoconductive signal of the current-biased sample were recorded with a dual-channel lock-in
+amplifier as a function of wavelength. After normalization to the lamp spectrum, the threshold
+energy was obtained by the two-line intersection method for both signals and both grating rotation
+directions. The results are $E_g = (0.635 \pm 0.025)$~eV for Ge and $E_g = (1.080 \pm 0.035)$~eV
+for Si, consistent within about one standard deviation with the tabulated values. The
+photoconductive threshold is systematically lower than the transmission threshold, as expected for
+indirect-gap semiconductors.
+\end{abstract}
+
+
+\section{Introduction}
+The energy band gap $E_g$ between valence and conduction band is a relevant physical quantity of a
+semiconductor, in fact many of its electrical and optical properties follow from it.
+In particular, the intrinsic carrier density and the spectral range in which the material absorbs
+light are strictly related to it.
+
+When light illuminates a semiconductor, a photon can be absorbed by exciting
+an electron from the valence band to the conduction band, leaving a hole
+behind (internal photoelectric effect). Energy conservation requires the
+photon energy to be at least equal to the gap:
+\begin{equation}
+  h\nu = \frac{hc}{\lambda} \ge E_g
+\end{equation}
+Photons with $h\nu < E_g$ cannot create electron--hole pairs and the material
+is essentially transparent to them. The wavelength at which
+this happens, the threshold wavelength $\lambda_s$, directly gives the gap:
+\begin{equation}
+  E_g = \frac{hc}{\lambda_s}
+  \label{eq:threshold}
+\end{equation}
+
+Above threshold the transmitted light drops and the conductivity of the sample rises; measuring both
+signals versus wavelength gives two independent estimates of $E_g$~\cite{handout,sconza}.
+Ge and Si have an indirect gap, so absorption near the edge requires a phonon and can start slightly
+below $E_g$ (by tens of \si{meV})~\cite{macfarlaneGe,macfarlaneSi}.
+
+\section{Materials and methods}
+\subsection{Setup and measurements}
+The LabTrek EG apparatus was used~\cite{handout,labbook}. Light from an incandescent lamp was
+modulated by a chopper, collimated by a lens ($f=\SI{100}{mm}$) onto a reflection grating
+(600~lines/mm, $a=\SI{1.667}{\micro m}$) and focused by a second lens with an adjustable slit
+onto the sample, placed in front of a LiTaO$_3$ pyroelectric sensor with flat spectral response.
+The half-angle between the two arms of the optical bench was measured as
+$\psi = (8.09 \pm 0.05)^\circ$.
+For a grating rotation $R$ from the position where white light (zero order) reaches the sample, the
+first-order wavelength is
+\begin{equation}
+  \lambda = 2a\cos\psi\,\sin|R| 
+  \label{eq:grating}
+\end{equation}
+together with the second order $\lambda/2$. The samples were biased with a constant current of
+\SI{10}{mA} (Ge) and \SI{0.97}{mA} (Si). The
+pyroelectric and sample signals were extracted by a dual-channel lock-in amplifier and acquired at
+\SI{2}{Hz} with a LabPro interface and LoggerPro, together with the angle given by a calibrated
+optical encoder.
+
+Each spectrum was acquired in a single continuous rotation from about $-60^\circ$ to $+60^\circ$ at
+about $1.6^\circ$/s. Three spectra were recorded: the lamp without sample (reference), the Ge sample
+and the Si sample.
+
+\subsection{Data analysis}
+\label{sec:analysis}
+The analysis was performed with a python script, following the
+handout~\cite{handout}:
+\begin{enumerate}\itemsep2pt
+\item the angle offset $R_0$ was taken as
+the centroid of the zero-order peak and subtracted;
+\item angles were converted to energy with Eqs.~\eqref{eq:grating} and \eqref{eq:threshold};
+\item each branch ($R>0$, $R<0$) was interpolated on a common grid (step $0.25^\circ$) and divided
+by the lamp spectrum, giving the normalized transmission $T$ and photoconductivity $PC$; points where
+the lamp signal was below 10\% of its maximum were discarded;
+\item the threshold $E_s$ was taken as the intersection of a horizontal line through the signal level
+just below the edge (mean over \SI{0.05}{eV}) with a least-squares line through the edge (points
+between 20\% and 80\% of the step):
+\begin{equation}
+  E_s = \frac{b-q}{m}
+\end{equation}
+where $b$ is the level and $m,q$ the slope and intercept of the edge fit; the uncertainty was
+propagated from the fit covariance matrix;
+\item for each sample the four values ($T$, $PC$; $R>0$, $R<0$) were averaged, with the standard
+deviation $\sigma$ as uncertainty~\cite{handout}.
+\end{enumerate}
+
+
+\section{Results}
+
+\subsection{Raw spectra}
+
+Three spectra were acquired: the lamp spectrum without
+a sample, the germanium spectrum and the silicon spectrum.
+The angular offset $R_0$ was determined independently for
+each acquisition from the zero-order peak. The obtained
+values are reported in Table~\ref{tab:zeros}.
+
+\begin{table}[H]
+    \centering
+    \input{zeri.tex}
+    \caption{Angular offset $R_0$ obtained for each
+    acquisition.}
+    \label{tab:zeros}
+\end{table}
+
+Figure~\ref{fig:raw} shows the measured spectra after
+the angular correction. For both Ge and Si, the
+transmission and photoconductive signals exhibit
+different behaviours as a function of the grating
+rotation angle.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{spettri_grezzi.pdf}
+    \caption{Measured spectra as a function of the
+    corrected grating rotation angle $R$ for the lamp
+    without sample (top), Ge (middle) and Si (bottom).
+    Blue circles represent the pyroelectric signal,
+    while orange squares represent the photoconductive
+    signal.}
+    \label{fig:raw}
+\end{figure}
+
+
+\subsection{Determination of the energy gap}
+
+The measured spectra were converted from rotation
+angle to photon energy and normalized with respect
+to the lamp spectrum, following the procedure
+described in Section~\ref{sec:analysis}.
+
+For each material, four threshold energies $E_s$
+were obtained by applying the two-line intersection
+method to the transmission ($T$) and photoconductive
+($PC$) signals for both angular branches
+($R>0$ and $R<0$).
+
+\medskip
+\noindent\textbf{Germanium}
+
+Figure~\ref{fig:Ge} shows the normalized spectra
+and the corresponding linear fits for Ge.
+As the photon energy increases, the transmission
+decreases while the photoconductive signal increases
+near the absorption edge.
+
+The four estimated threshold energies range from
+$0.609$ to $0.667$~eV.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{soglie_Ge.pdf}
+    \caption{Normalized transmission and photoconductive
+    signals as a function of photon energy for Ge,
+    for the positive (left) and negative (right)
+    angular branches. The linear fits and the
+    corresponding threshold energies are shown.}
+    \label{fig:Ge}
+\end{figure}
+
+\medskip
+\noindent\textbf{Silicon}
+
+The same analysis was performed for Si, as shown
+in Fig.~\ref{fig:Si}. The absorption edge is observed
+at higher photon energies than for Ge.
+
+The four estimated threshold energies range from
+$1.031$ to $1.113$~eV.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{soglie_Si097.pdf}
+    \caption{Normalized transmission and photoconductive
+    signals as a function of photon energy for Si,
+    for the positive (left) and negative (right)
+    angular branches. The linear fits and the
+    corresponding threshold energies are shown.}
+    \label{fig:Si}
+\end{figure}
+
+All the estimated threshold energies, together with
+the corresponding fit ranges and statistical
+uncertainties, are reported in Table~\ref{tab:thresholds}.
+
+\begin{table}[H]
+    \centering
+    \resizebox{\linewidth}{!}{\input{soglie.tex}}
+    \caption{Threshold energies obtained from the
+    transmission and photoconductive signals for
+    both angular branches, together with the fit
+    ranges and root mean square (RMS) residuals.}
+    \label{tab:thresholds}
+\end{table}
+
+
+\subsection{Final results}
+
+For each material, the energy gap was estimated
+as the mean of the four threshold energies,
+using their standard deviation as the uncertainty.
+
+The obtained values are
+
+\begin{align}
+    E_g^{\mathrm{Ge}} = (0.635 \pm 0.025)~\mathrm{eV} \qquad
+    E_g^{\mathrm{Si}} = (1.080 \pm 0.035)~\mathrm{eV}
+\end{align}
+
+Table~\ref{tab:means} summarizes the experimental
+results and compares them with the literature
+values at room temperature~\cite{madelung}.
+
+\begin{table}[H]
+    \centering
+    \resizebox{\linewidth}{!}{\input{medie.tex}}
+    \caption{Mean energy gap, standard deviation,
+    standard error and literature value for Ge
+    and Si.}
+    \label{tab:means}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{riepilogo_Eg.pdf}
+    \caption{Comparison of the four experimental
+    threshold energies with their mean and the
+    literature value for Ge (left) and Si (right).
+    The grey region represents one standard
+    deviation around the mean.}
+    \label{fig:summary}
+\end{figure}
+
+For both materials, the threshold energies obtained
+from the transmission signal are systematically
+higher than those obtained from the photoconductive
+signal. Differences are also observed between the
+positive and negative angular branches. These
+observations are discussed in the following section.
+
+
+\section{Discussion}
+
+The experimental energy gaps are close to the literature
+values of $0.66$~eV for Ge and $1.12$~eV for Si,
+with relative deviations of approximately $3.8\%$
+and $3.6\%$, respectively.
+
+For both materials, the dispersion of the four threshold
+energies is larger than the individual fit uncertainties.
+For this reason, the standard deviation of the four
+estimates was used to represent the experimental
+uncertainty.
+
+\medskip
+\noindent\textbf{Transmission and photoconductivity}
+
+For both Ge and Si, the thresholds obtained from
+photoconductivity are approximately $0.04$~eV lower
+than those obtained from transmission.
+
+This difference can be related to the higher sensitivity
+of photoconductivity to weak absorption. Moreover,
+since Ge and Si are indirect-gap semiconductors,
+phonon-assisted absorption can occur at photon
+energies slightly below the energy gap
+\cite{macfarlaneGe,macfarlaneSi}.
+
+The thresholds obtained from transmission are closer
+to the literature values.
+
+\medskip
+\noindent\textbf{Angular branches}
+
+For both materials, the positive angular branch
+yields higher threshold energies than the negative
+one. The difference is approximately $0.02$~eV
+for Ge and $0.04$~eV for Si.
+
+Possible causes are a residual angular offset
+and a delay between the angle measurement and
+the lock-in signal. Averaging the results obtained
+from the two branches can reduce these effects.
+
+\medskip
+\noindent\textbf{Second-order diffraction}
+
+The Si photoconductive spectrum exhibits a second
+peak at $|R| \approx 38^\circ$, corresponding to
+an apparent photon energy of approximately $0.6$~eV.
+
+This peak can be attributed to second-order diffraction,
+for which the actual photon energy is twice that
+associated with the first order, approximately
+$1.2$~eV. This contribution lies outside the energy
+range used for the threshold determination.
+
+\medskip
+\noindent\textbf{Experimental uncertainties}
+
+The relative uncertainty associated with the
+measurement of $\psi$ is
+
+\begin{equation}
+    \frac{\delta E}{E}
+    = \tan\psi\,\delta\psi
+    \approx 10^{-4},
+\end{equation}
+
+and is therefore negligible compared with the
+dispersion of the experimental results.
+
+Other possible sources of uncertainty are the
+finite slit width, the angular calibration and
+the rotation speed of the grating.
+
+\section{Conclusions}
+The room-temperature energy gap was measured as $E_g(\mathrm{Ge}) = (0.635 \pm 0.025)$~eV and
+$E_g(\mathrm{Si}) = (1.080 \pm 0.035)$~eV, consistent with the tabulated values of \SI{0.66}{eV} and
+\SI{1.12}{eV}. The lower photoconductive thresholds reflect the indirect nature of the gap. The
+measurement could be improved by checking the encoder calibration, using a narrower slit and a slower
+rotation, repeating the scans in both directions, and using a long-pass filter to suppress the
+second-order light.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{handout}
+\textit{LT0001 -- Misura spettroscopica dell'energy gap di Ge e Si},
+Laboratory handout.
+
+\bibitem{labbook}
+LabTrek, \textit{EG Experiment -- LabBook} (2025).
+\url{https://www.labtrek.it/}
+
+\bibitem{sconza}
+A. Sconza and G. Torzo,
+American Journal of Physics, \textbf{62}, 732 (1994).
+
+\bibitem{madelung}
+O. Madelung,
+\textit{Semiconductors: Group IV Elements and III--V Compounds},
+Springer, Berlin (1991).
+
+\bibitem{macfarlaneGe}
+G. G. Macfarlane et al.,
+Physical Review, \textbf{108}, 1377 (1957).
+
+\bibitem{macfarlaneSi}
+G. G. Macfarlane et al.,
+Physical Review, \textbf{111}, 1245 (1958).
+
+\end{thebibliography}
+
+\end{document}

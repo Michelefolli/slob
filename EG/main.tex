@@ -15,8 +15,7 @@
 \oddsidemargin=0pt
 \titlespacing*{\section}
 {0pt}{10pt}{5pt}
-\usepackage[backend=biber,style=numeric]{biblatex}
-\addbibresource{sample.bib}
+
 
 \begin{document}
 
@@ -27,6 +26,8 @@
 \end{center}
 
 \section*{Abstract}
+The room-temperature energy gap of germanium and silicon was measured through the internal photoelectric effect. Monochromatic light, selected by a reflection grating, was sent onto the samples, and both the transmitted light (pyroelectric sensor) and the photoconductive signal of the current-biased sample were recorded with a dual-channel lock-in amplifier as a function of wavelength. After normalization to the lamp spectrum, the threshold energy was obtained by the two-line intersection method for both signals and both grating rotation directions. The results are $E_g = (0.637 \pm 0.027)$~eV for Ge and $E_g = (1.072 \pm 0.034)$~eV
+for Si, consistent within about one standard deviation with the tabulated values.
 
 \section{Introduction}
 The objective of the experiment is the measurement of the energy band gap $E_g$ of two semiconductor samples, silicon and germanium, through internal photoelectric effect.
@@ -39,9 +40,10 @@ photons with an energy equal or higher than the band gap
 can be absorbed through the internal photoelectric effect,
 exciting electrons from the valence band to the conduction band
 and leaving holes in the valence band. The condition for this
-process is
+process is \cite{handout}:
 \begin{equation}
-    \frac{hc}{\lambda} \geq E_g = \frac{hc}{\lambda_c}
+    E =\frac{hc}{\lambda} \geq E_g = \frac{hc}{\lambda_c}
+    \label{eq:photon_energy}
 \end{equation}
 where $\lambda_c$ is the threshold wavelength.
 
@@ -80,7 +82,7 @@ $a = 1.667\,\mu\mathrm{m}$ (600 lines/mm), is fixed to a
 grating holder mounted on a motorized goniometer, whose 
 rotation angle $R$ is measured by an optical encoder.
 The optical encoder provides a voltage signal that depends
-linearly on the rotation angle:
+linearly on the rotation angle \cite{handout}:
 \begin{equation}
     V_{\mathrm{out}} = V_0 + kR
     \label{eq:encoder}
@@ -96,7 +98,7 @@ LoggerPro software.
 By rotating the grating, monochromatic beams of different
 wavelengths can be selected and directed along the second
 arm. The wavelength $\lambda$ is related to the rotation 
-angle $R$ through the diffraction grating equation:
+angle $R$ through the diffraction grating equation \cite{handout}:
 \begin{equation}
     n\lambda = 2a\cos\psi\sin R
     \label{eq:grating}
@@ -158,6 +160,84 @@ For all acquisitions, the grating rotation angle $R$
 was varied approximately between $-60^\circ$ and
 $+60^\circ$.
 
+\subsection{Data analysis}
+
+The data analysis was performed starting from the raw
+experimental data using a Python script.
+
+First, for each acquisition, the angular offset $R_0$
+was determined as the midpoint of the zero-order peak.
+The angular values were then corrected according to
+\begin{equation}
+    R = R_{\mathrm{raw}} - R_0
+\end{equation}
+
+The angular values $R$ were then sorted. Repeated angles
+were merged into a single value, and the corresponding
+voltage values were averaged. All spectra (source,
+germanium, silicon) were then linearly interpolated
+onto a common angular grid ranging from $-55^\circ$
+to $55^\circ$, with a step of $0.25^\circ$.
+
+Then, the transmission and photoconductivity signals
+were normalized to the source signal using:
+\begin{equation}
+    T(R) = \frac{V_{\mathrm{pyro}}(R)}
+    {V_{\mathrm{source}}(R)}, \qquad
+    PC(R) = \frac{V_{\mathrm{sample}}(R)}
+    {V_{\mathrm{source}}(R)}
+\end{equation}
+
+The corrected angular values were converted into
+wavelengths and photon energies using
+Eq.~\ref{eq:grating} ($|n|=1$) combined with
+Eq.~\ref{eq:photon_energy}. For each sample, the angular range was divided into two regions ($R>0$ and $R<0$). The absolute values of $R$ were used to calculate positive wavelengths and photon energies. Both transmission and
+photoconductivity signals were analysed separately in each region, resulting in four spectra for each sample.
+
+For each spectrum, a horizontal line $y=b$ was obtained
+by averaging the signal before the threshold, while
+a linear fit $y=mE+q$ was performed on the rising
+photoconductivity front or the falling transmission
+front. The threshold energy was obtained from the
+intersection of the two lines:
+\begin{equation}
+    E_g = \frac{b-q}{m}
+\end{equation}
+
+Four energy gap estimates were thus obtained for each
+material. The selected fitting intervals and the
+corresponding threshold energies are reported in
+Table~\ref{tab:thresholds}.
+
+The final energy gap for each material was calculated
+as the mean of the four estimated values:
+\begin{equation}
+    \overline{E}_g = \frac{1}{4}\sum_{i=1}^{4} E_{g,i}
+\end{equation}
+
+The uncertainty on the final energy gap was estimated
+from the standard deviation of the four values:
+\begin{equation}
+    \sigma_{E_g} =
+    \sqrt{\frac{1}{3}\sum_{i=1}^{4}
+    \left(E_{g,i}-\overline{E}_g\right)^2}
+\end{equation}
+
+Instrumental uncertainties were neglected, while the
+contributions of $\psi$ and $R_0$ were evaluated to
+verify whether they were negligible compared to
+$\sigma_{E_g}$:
+\begin{equation}
+    \sigma_{E,\psi} = E|\tan\psi|\sigma_\psi
+\end{equation}
+\begin{equation}
+    \sigma_{E,R_0} = E|\cot R|\sigma_{R_0}
+\end{equation}
+where $\sigma_\psi$ was obtained by propagating
+the uncertainties on $X$ and $Y$, while $\sigma_{R_0}$
+was estimated from the angular width of the zero-order
+peak maximum.
+
 \section{Results}
 The measured dimensions of the optical bench and the calculated half-angle $\psi$ are reported in Table~\ref{tab:psi}.
 
@@ -175,22 +255,25 @@ The measured dimensions of the optical bench and the calculated half-angle $\psi
     \label{tab:psi}
 \end{table}
 
-The angular offset $R_0$ was determined independently for each acquisition from the maximum of the zero-order peak of the pyroelectric signal. When several points had the same maximum value, the midpoint between
-their angular extremes was considered. The uncertainty associated with this determination was neglected. The obtained values are reported in
-Table~\ref{tab:zeros}.
+For the light source and germanium, $R_0$ was determined
+as the midpoint between the two highest points of the
+zero-order peak, with an uncertainty equal to half their
+angular separation. For silicon, the maximum was clearly
+identified and the associated uncertainty was neglected.
+The obtained values are reported in Table~\ref{tab:zeros}.
 \begin{table}[H]
     \centering
     \begin{tabular}{lc}
         \toprule
         Acquisition & $R_0$ (deg) \\
         \midrule
-        Source    & 0.088 \\
-        Germanium & 0.783 \\
-        Silicon   & 0.949 \\
+        Source    & $0.486 \pm 0.397$ \\
+        Germanium & $0.783 \pm 0.364$ \\
+        Silicon   & $0.949$ \\
         \bottomrule
     \end{tabular}
-    \caption{Angular offsets obtained for the three
-    acquisitions.}
+    \caption{Angular offsets and associated uncertainties
+    for the three acquisitions.}
     \label{tab:zeros}
 \end{table}
 
@@ -250,15 +333,15 @@ Table~\ref{tab:thresholds}.
         \toprule
         Material & Signal & Region & Background (eV) & Front (eV) & $E_g$ (eV) \\
         \midrule
-        Ge & Transmission      & $R>0$ & 0.64--0.66 & 0.68--0.73 & 0.6586 \\
-        Ge & Transmission      & $R<0$ & --         & --         & --     \\
-        Ge & Photoconductivity & $R>0$ & 0.50--0.60 & 0.62--0.71 & 0.6195 \\
-        Ge & Photoconductivity & $R<0$ & 0.49--0.60 & 0.62--0.69 & 0.6101 \\
+        Ge & Transmission      & $R>0$ & 0.650--0.660 & 0.675--0.710 & 0.669 \\
+        Ge & Transmission      & $R<0$ & 0.630--0.640 & 0.665--0.705 & 0.649 \\
+        Ge & Photoconductivity & $R>0$ & 0.550--0.600 & 0.620--0.700 & 0.618 \\
+        Ge & Photoconductivity & $R<0$ & 0.550--0.600 & 0.620--0.690 & 0.610 \\
         \midrule
-        Si & Transmission      & $R>0$ & 0.80--1.00 & 1.10--1.25 & 1.1043 \\
-        Si & Transmission      & $R<0$ & 0.80--1.05 & 1.07--1.23 & 1.0818 \\
-        Si & Photoconductivity & $R>0$ & 0.80--1.00 & 1.10--1.25 & 1.0642 \\
-        Si & Photoconductivity & $R<0$ & 0.80--1.03 & 1.02--1.16 & 1.0295 \\
+        Si & Transmission      & $R>0$ & 1.040--1.090 & 1.120--1.215 & 1.109 \\
+        Si & Transmission      & $R<0$ & 1.020--1.060 & 1.110--1.190 & 1.086 \\
+        Si & Photoconductivity & $R>0$ & 0.900--1.000 & 1.090--1.210 & 1.066 \\
+        Si & Photoconductivity & $R<0$ & 0.965--0.990 & 1.060--1.180 & 1.028 \\
         \bottomrule
     \end{tabular}
     \caption{Energy intervals selected for the background
@@ -267,14 +350,29 @@ Table~\ref{tab:thresholds}.
     \label{tab:thresholds}
 \end{table}
 
-For germanium, the energy threshold from the transmission 
-spectrum at negative rotation angles could not be 
-reliably determined. Therefore, only three values were 
-considered for germanium, while four values were obtained 
-for silicon.
+The uncertainty contributions associated with $\psi$,
+$R_0$ and the dispersion of the energy gap estimates
+are reported in Table~\ref{tab:uncertainties}.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        Uncertainty contribution & Ge (eV) & Si (eV) \\
+        \midrule
+        $\sigma_{E,\psi}$ & $4.1 \times 10^{-5}$ & $6.9 \times 10^{-5}$ \\
+        $\sigma_{E,R_0}$  & $5.5 \times 10^{-3}$ & Negligible \\
+        $\sigma_{E_g}$    & 0.027 & 0.034 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Comparison of the uncertainty contributions
+    for germanium and silicon. The angular offset
+    contribution refers to the photon energy at the
+    mean threshold.}
+    \label{tab:uncertainties}
+\end{table}
 
-The final energy gaps and their associated uncertainties 
-are reported in Table~\ref{tab:bandgap}.
+
+The final energy gaps values, calculated as the mean of $E_g$ for each spectrum are reported in Table~\ref{tab:bandgap}.
 
 \begin{table}[H]
     \centering
@@ -282,8 +380,8 @@ are reported in Table~\ref{tab:bandgap}.
         \toprule
         Material & $E_g$ (eV) \\
         \midrule
-        Germanium & $0.629 \pm 0.021$ \\
-        Silicon   & $1.070 \pm 0.027$ \\
+        Germanium & $0.637$ \\
+        Silicon   & $1.072$ \\
         \bottomrule
     \end{tabular}
     \caption{Experimental energy gaps of germanium 
@@ -292,45 +390,59 @@ are reported in Table~\ref{tab:bandgap}.
 \end{table}
 
 
-
 \section{Discussion}
-\section{Discussion}
+The spectra obtained for positive and negative rotation
+angles show an approximately symmetric behaviour both for source, germanium and silicon, as expected from the diffraction grating equation.
 
-The experimental energy gaps obtained for germanium and
-silicon are lower than the literature values of
-$0.66$ eV and $1.12$ eV, respectively.
+For germanium, at negative rotation angles, the
+pyroelectric signal lies above the pyroelectric signal
+of the source. This behaviour leads to an anomalous
+increase in the transmission spectrum during the
+normalization process.
+This effect may therefore be due to an imperfectly
+symmetric acquisition of the pyroelectric signal of
+either the source or germanium and arises during
+normalization.
 
-For both materials, the thresholds obtained from the
-photoconductivity spectra are lower than those obtained
-from the transmission spectra. This difference may be
-related to the presence of impurity levels within the
-band gap.
+The uncertainty contributions associated with $\psi$
+and the sample angular offsets are small compared to
+$\sigma_{E_g}$. Therefore, the standard deviation of
+the four energy gap estimates was used as the final
+uncertainty.
+The uncertainty contributions associated with $\psi$
+and the sample angular offsets are small compared to
+$\sigma_{E_g}$. Therefore, the standard deviation of
+the four energy gap estimates was used as the final
+uncertainty.
 
-The decrease in the photoconductive signal at higher
-photon energies can be attributed to surface recombination
-of electron-hole pairs.
+The final experimental energy gaps are:
+\begin{align*}
+    E_g^{\mathrm{Ge}} &= (0.637 \pm 0.027)\,\mathrm{eV} \\
+    E_g^{\mathrm{Si}} &= (1.072 \pm 0.034)\,\mathrm{eV}
+\end{align*}
 
-For germanium, the transmission spectrum at negative
-rotation angles did not show a sufficiently clear
-absorption edge. The corresponding measurement was
-therefore excluded from the calculation of the energy gap.
+Both values are lower than the literature values of
+$0.66$ eV and $1.12$ eV, respectively \cite{handout},
+with deviations of $0.9\sigma$ and $1.4\sigma$.
+The result for germanium agrees with the literature
+value within one standard deviation, while the
+energy gap of silicon is slightly underestimated.
 
-The main limitation of the analysis is the selection of
-the fitting intervals, due to the non-ideal shape of
-the experimental spectra.
+
 
 \section*{Conclusion}
 
+The energy gaps of germanium and silicon were measured
+through the internal photoelectric effect, obtaining
+$(0.637 \pm 0.027)$ eV and $(1.072 \pm 0.034)$ eV,
+respectively. Both results are close to the literature
+values, with a better agreement for germanium
 
 \begin{thebibliography}{99}
 
 \bibitem{handout}
 \textit{LT0001 -- Misura spettroscopica dell'energy gap di Ge e Si},
 Laboratory handout.
-
-\bibitem{labbook}
-LabTrek, \textit{EG Experiment -- LabBook} (2025).
-\url{https://www.labtrek.it/}
 
 \end{thebibliography}
 

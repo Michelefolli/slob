@@ -11,9 +11,17 @@ R_Si_raw, pyro_Si, V_Si = np.loadtxt("Silicon.txt", skiprows=7, usecols=(1,2,3),
 #------------------
 # R0
 #------------------
-# Zero-order peaks
-peak_source = R_source_raw[pyro_source == np.max(pyro_source)]
-peak_Ge = R_Ge_raw[pyro_Ge == np.max(pyro_Ge)]
+# Source: two highest points
+mask_source = np.abs(R_source_raw - R_source_raw[np.argmax(pyro_source)]) < 3
+idx_source = np.argsort(pyro_source[mask_source])[-2:]
+peak_source = R_source_raw[mask_source][idx_source]
+
+# Ge: two highest points
+mask_Ge = np.abs(R_Ge_raw - R_Ge_raw[np.argmax(pyro_Ge)]) < 3
+idx_Ge = np.argsort(pyro_Ge[mask_Ge])[-2:]
+peak_Ge = R_Ge_raw[mask_Ge][idx_Ge]
+
+# Si: absolute maximum
 peak_Si = R_Si_raw[pyro_Si == np.max(pyro_Si)]
 
 # Angular offsets
@@ -21,13 +29,15 @@ R0_source = (np.max(peak_source) + np.min(peak_source)) / 2
 R0_Ge = (np.max(peak_Ge) + np.min(peak_Ge)) / 2
 R0_Si = (np.max(peak_Si) + np.min(peak_Si)) / 2
 
+# Angular offset uncertainties
+sigma_R0_source = (np.max(peak_source) - np.min(peak_source)) / 2
+sigma_R0_Ge = (np.max(peak_Ge) - np.min(peak_Ge)) / 2
+sigma_R0_Si = (np.max(peak_Si) - np.min(peak_Si)) / 2
+
 # Results
-print(f"Source: R0 = {R0_source:.3f} deg")
-print(f"Ge:     R0 = {R0_Ge:.3f} deg")
-print(f"Si:     R0 = {R0_Si:.3f} deg")
-
-
-
+print(f"Source: R0 = {R0_source:.3f} ± {sigma_R0_source:.3f} deg")
+print(f"Ge:     R0 = {R0_Ge:.3f} ± {sigma_R0_Ge:.3f} deg")
+print(f"Si:     R0 = {R0_Si:.3f} ± {sigma_R0_Si:.3f} deg")
 #------------------
 # Angular correction
 #------------------
@@ -35,52 +45,6 @@ R_source = R_source_raw - R0_source
 R_Ge = R_Ge_raw - R0_Ge
 R_Si = R_Si_raw - R0_Si
 
-print(np.all(np.diff(R_source) >= 0))
-
-#------------------
-# Interpolization and normalization
-#------------------
-# Interpolation of the source spectrum
-source_Ge = np.interp(R_Ge, R_source, pyro_source)
-source_Si = np.interp(R_Si, R_source, pyro_source)
-# Normalization
-# Normalization with gain correction
-T_Ge = (pyro_Ge / 100) / (source_Ge / 30)
-PC_Ge = V_Ge / source_Ge
-
-T_Si = pyro_Si / source_Si
-PC_Si = V_Si / source_Si
-
-#------------------
-# Energy
-#------------------
-a = 1.667  # micrometers
-hc = 1.23984  # eV * micrometers
-psi = 8.09 #angle
-
-# Germanium energies
-l_Ge_pos = np.array([])
-l_Ge_neg = np.array([])
-for i in R_Ge:
-    if 20 < i < 50:
-        l_Ge_pos = np.append(l_Ge_pos, 2 * a * np.cos(np.deg2rad(psi)) * np.sin(np.deg2rad(i))) 
-    elif -50 < i < -20:
-        l_Ge_neg = np.append(l_Ge_neg, 2 * a * np.cos(np.deg2rad(psi)) * np.sin(-np.deg2rad(i))) 
-E_Ge_pos = hc / l_Ge_pos
-E_Ge_neg = hc / l_Ge_neg
-
-# Silicon energies
-l_Si_pos = np.array([])
-l_Si_neg = np.array([])
-for i in R_Si:
-    if 10 < i < 30 :
-        l_Si_pos = np.append(l_Si_pos, 2 * a * np.cos(np.deg2rad(psi)) * np.sin(np.deg2rad(i)))
-    elif -30 < i < -10:
-        l_Si_neg = np.append(l_Si_neg, 2 * a * np.cos(np.deg2rad(psi)) * np.sin(-np.deg2rad(i)))
-E_Si_pos = hc / l_Si_pos
-E_Si_neg = hc / l_Si_neg
-
-"""
 #------------------
 # Raw spectrum, but with angular correction
 #------------------
@@ -103,311 +67,315 @@ for a in ax:
 ax[2].set_xlabel("Rotation angle (degrees)")
 plt.tight_layout()
 plt.show()
-"""
 
 #------------------
-# Angular masks
+# Sorting and duplicate removal
 #------------------
-mask_Ge_pos = (R_Ge > 20) & (R_Ge < 50)
-mask_Ge_neg = (R_Ge > -50) & (R_Ge < -20)
-mask_Si_pos = (R_Si > 10) & (R_Si < 30)
-mask_Si_neg = (R_Si > -30) & (R_Si < -10)
+def prepare_data(R, V):
+    R_unique, idx = np.unique(R, return_inverse=True)
+    V_mean = np.bincount(idx, weights=V) / np.bincount(idx)
+    return R_unique, V_mean
 
+R_source, pyro_source = prepare_data(R_source, pyro_source)
 
+_, V_Ge = prepare_data(R_Ge, V_Ge)
+R_Ge, pyro_Ge = prepare_data(R_Ge, pyro_Ge)
 
-
-
-
-#------------------
-# Fitting function
-#------------------
-def gap_fit(E, signal, background, front):
-
-    mask_bg = (E >= background[0]) & (E <= background[1])
-    mask_front = (E >= front[0]) & (E <= front[1])
-
-    # Horizontal fit
-    c = np.mean(signal[mask_bg])
-
-    # Linear fit
-    m, q = np.polyfit(E[mask_front], signal[mask_front], 1)
-
-    # Intersection
-    Eg = (c - q) / m
-
-    return Eg, c, m, q
-
+_, V_Si = prepare_data(R_Si, V_Si)
+R_Si, pyro_Si = prepare_data(R_Si, pyro_Si)
 
 #------------------
-# Germanium fits
+# Interpolation
 #------------------
-T_Ge_pos = T_Ge[mask_Ge_pos]
-T_Ge_neg = T_Ge[mask_Ge_neg]
-PC_Ge_pos = PC_Ge[mask_Ge_pos]
-PC_Ge_neg = PC_Ge[mask_Ge_neg]
+R_grid = np.arange(-55, 55.25, 0.25)
 
-# Photoconductivity (R > 0)
-Eg_Ge_PC_pos, c1, m1, q1 = gap_fit(
-    E_Ge_pos, PC_Ge_pos,
-    (0.50, 0.60), (0.62, 0.71)
-)
+pyro_source_interp = np.interp(R_grid, R_source, pyro_source)
 
-# Photoconductivity (R < 0)
-Eg_Ge_PC_neg, c2, m2, q2 = gap_fit(
-    E_Ge_neg, PC_Ge_neg,
-    (0.49, 0.60), (0.62, 0.69)
-)
+pyro_Ge_interp = np.interp(R_grid, R_Ge, pyro_Ge)
+V_Ge_interp = np.interp(R_grid, R_Ge, V_Ge)
 
-# Transmission (R > 0)
-Eg_Ge_T_pos, c3, m3, q3 = gap_fit(
-    E_Ge_pos, T_Ge_pos,
-    (0.64, 0.66), (0.68, 0.73)
-)
-
+pyro_Si_interp = np.interp(R_grid, R_Si, pyro_Si)
+V_Si_interp = np.interp(R_grid, R_Si, V_Si)
 
 #------------------
-# Germanium spectra and fits
+# Normalization
 #------------------
-fig, ax = plt.subplots(1, 2, figsize=(12, 5))
 
-# R > 0
-ax[0].plot(E_Ge_pos, T_Ge_pos,
-           marker="s", markersize=3, label="Transmission")
-ax[0].plot(E_Ge_pos, PC_Ge_pos,
-           marker="s", markersize=3, label="Photoconductivity")
+# Germanium
+T_Ge = pyro_Ge_interp / pyro_source_interp
+PC_Ge = V_Ge_interp / pyro_source_interp
 
-# Photoconductivity fit
-x1 = np.linspace(0.59, 0.71, 100)
+# Silicon
+T_Si = pyro_Si_interp / pyro_source_interp
+PC_Si = V_Si_interp / pyro_source_interp
 
-ax[0].hlines(c1, 0.49, 0.65,
-             colors="black", linewidth=0.8)
-ax[0].plot(x1, m1*x1 + q1,
-           color="black", linewidth=0.8)
+#------------------
+# Energy
+#------------------
+a = 1.667    # micrometers
+hc = 1.23984 # eV * micrometers
+psi = 8.09   # degrees
 
-# Transmission fit
-x3 = np.linspace(0.63, 0.74, 100)
+# Angular intervals
+Ge_pos = (R_grid > 20) & (R_grid < 50)
+Ge_neg = (R_grid > -50) & (R_grid < -20)
 
-ax[0].hlines(c3, 0.61, 0.70,
-             colors="black", linewidth=0.8)
-ax[0].plot(x3, m3*x3 + q3,
-           color="black", linewidth=0.8)
+Si_pos = (R_grid > 10) & (R_grid < 30)
+Si_neg = (R_grid > -30) & (R_grid < -10)
 
-ax[0].set_title("Germanium (R > 0)")
+# Wavelength conversion
+def wavelength(R):
+    return 2 * a * np.cos(np.deg2rad(psi)) * np.abs(np.sin(np.deg2rad(R)))
 
+# Germanium energies
+E_Ge_pos = hc / wavelength(R_grid[Ge_pos])
+E_Ge_neg = hc / wavelength(R_grid[Ge_neg])
 
-# R < 0
-ax[1].plot(E_Ge_neg, T_Ge_neg,
-           marker="s", markersize=3, label="Transmission")
-ax[1].plot(E_Ge_neg, PC_Ge_neg,
-           marker="s", markersize=3, label="Photoconductivity")
-x2 = np.linspace(0.58, 0.70, 100)
+# Silicon energies
+E_Si_pos = hc / wavelength(R_grid[Si_pos])
+E_Si_neg = hc / wavelength(R_grid[Si_neg])
 
-ax[1].hlines(c2, 0.49, 0.65,
-             colors="black", linewidth=0.8)
+#------------------
+# Germanium fit: PC, R > 0
+#------------------
+E = E_Ge_pos
+y = PC_Ge[Ge_pos]
 
-ax[1].plot(x2, m2*x2 + q2,
-           color="black", linewidth=0.8)
+baseline = (E > 0.55) & (E < 0.60)
+edge = (E > 0.62) & (E < 0.70)
 
-# Band gap intersections
+b_PC_pos = np.mean(y[baseline])
+m_PC_pos, q_PC_pos = np.polyfit(E[edge], y[edge], 1)
 
-# R > 0: Photoconductivity
-ax[0].axvline(Eg_Ge_PC_pos, color="tab:orange",
-              linestyle="--", linewidth=1,
-              label=f"$E_g$ (PC) = {Eg_Ge_PC_pos:.3f} eV")
-
-# R > 0: Transmission
-ax[0].axvline(Eg_Ge_T_pos, color="tab:blue",
-              linestyle="--", linewidth=1,
-              label=f"$E_g$ (T) = {Eg_Ge_T_pos:.3f} eV")
-
-# R < 0: Photoconductivity
-ax[1].axvline(Eg_Ge_PC_neg, color="tab:orange",
-              linestyle="--", linewidth=1,
-              label=f"$E_g$ (PC) = {Eg_Ge_PC_neg:.3f} eV")
+Eg_Ge_PC_pos = (b_PC_pos - q_PC_pos) / m_PC_pos
+E_fit_PC_pos = np.linspace(Eg_Ge_PC_pos - 0.03, E[edge].max() + 0.03, 100)
 
 
+#------------------
+# Germanium fit: PC, R < 0
+#------------------
+E = E_Ge_neg
+y = PC_Ge[Ge_neg]
 
-# Plot settings
-for axis in ax:
-    axis.set_xlabel("Energy (eV)")
-    axis.set_ylabel("Normalized signal")
-    axis.set_ylim(0, 0.95)
-    axis.legend()
-    axis.grid(alpha=0.3)
+baseline = (E > 0.55) & (E < 0.60)
+edge = (E > 0.62) & (E < 0.69)
 
+b_PC_neg = np.mean(y[baseline])
+m_PC_neg, q_PC_neg = np.polyfit(E[edge], y[edge], 1)
+
+Eg_Ge_PC_neg = (b_PC_neg - q_PC_neg) / m_PC_neg
+E_fit_PC_neg = np.linspace(Eg_Ge_PC_neg - 0.03, E[edge].max() + 0.03, 100)
+
+
+#------------------
+# Germanium fit: T, R > 0
+#------------------
+E = E_Ge_pos
+y = T_Ge[Ge_pos]
+
+baseline = (E > 0.65) & (E < 0.66)
+edge = (E > 0.675) & (E < 0.71)
+
+b_T_pos = np.mean(y[baseline])
+m_T_pos, q_T_pos = np.polyfit(E[edge], y[edge], 1)
+
+Eg_Ge_T_pos = (b_T_pos - q_T_pos) / m_T_pos
+E_fit_T_pos = np.linspace(Eg_Ge_T_pos - 0.03, E[edge].max() + 0.03, 100)
+
+
+#------------------
+# Germanium fit: T, R < 0
+#------------------
+E = E_Ge_neg
+y = T_Ge[Ge_neg]
+
+baseline = (E > 0.63) & (E < 0.64)
+edge = (E > 0.665) & (E < 0.705)
+
+b_T_neg = np.mean(y[baseline])
+m_T_neg, q_T_neg = np.polyfit(E[edge], y[edge], 1)
+
+Eg_Ge_T_neg = (b_T_neg - q_T_neg) / m_T_neg
+E_fit_T_neg = np.linspace(Eg_Ge_T_neg - 0.03, E[edge].max() + 0.03, 100)
+
+
+#------------------
+# Germanium spectrum
+#------------------
+fig, ax = plt.subplots(1, 2, figsize=(12, 5), sharey=True)
+
+# Positive angles: spectra
+ax[0].plot(E_Ge_pos, T_Ge[Ge_pos], "s-", markersize=3, label="Transmission")
+ax[0].plot(E_Ge_pos, PC_Ge[Ge_pos], "s-", markersize=3, label="Photoconductivity")
+
+# Positive angles: linear fits
+ax[0].plot(E_fit_T_pos, m_T_pos * E_fit_T_pos + q_T_pos, "k-", lw=0.8)
+ax[0].plot(E_fit_PC_pos, m_PC_pos * E_fit_PC_pos + q_PC_pos, "k-", lw=0.8)
+
+# Positive angles: horizontal lines
+ax[0].hlines(b_T_pos, 0.60, Eg_Ge_T_pos + 0.03, colors="k", lw=1.3)
+ax[0].hlines(b_PC_pos, 0.53, Eg_Ge_PC_pos + 0.03, colors="k", lw=1.3)
+
+# Positive angles: thresholds
+ax[0].axvline(Eg_Ge_T_pos, color="tab:blue", ls="--", lw=1,
+              label=f"T: Eg = {Eg_Ge_T_pos:.3f} eV")
+ax[0].axvline(Eg_Ge_PC_pos, color="tab:orange", ls="--", lw=1,
+              label=f"PC: Eg = {Eg_Ge_PC_pos:.3f} eV")
+
+ax[0].set_title("R > 0")
+
+
+# Negative angles: spectra
+ax[1].plot(E_Ge_neg, T_Ge[Ge_neg], "s-", markersize=3, label="Transmission")
+ax[1].plot(E_Ge_neg, PC_Ge[Ge_neg], "s-", markersize=3, label="Photoconductivity")
+
+# Negative angles: linear fits
+ax[1].plot(E_fit_T_neg, m_T_neg * E_fit_T_neg + q_T_neg, "k-", lw=0.8)
+ax[1].plot(E_fit_PC_neg, m_PC_neg * E_fit_PC_neg + q_PC_neg, "k-", lw=0.8)
+
+# Negative angles: horizontal lines
+ax[1].hlines(b_T_neg, 0.58, Eg_Ge_T_neg + 0.03, colors="k", lw=1.3)
+ax[1].hlines(b_PC_neg, 0.53, Eg_Ge_PC_neg + 0.03, colors="k", lw=1.3)
+
+# Negative angles: thresholds
+ax[1].axvline(Eg_Ge_T_neg, color="tab:blue", ls="--", lw=1,
+              label=f"T: Eg = {Eg_Ge_T_neg:.3f} eV")
+ax[1].axvline(Eg_Ge_PC_neg, color="tab:orange", ls="--", lw=1,
+              label=f"PC: Eg = {Eg_Ge_PC_neg:.3f} eV")
+
+ax[1].set_title("R < 0")
+
+
+for ax_i in ax:
+    ax_i.set_xlabel("Photon energy (eV)")
+    ax_i.set_xlim(0.48, 0.90)
+    ax_i.grid(alpha=0.3)
+    ax_i.legend()
+
+ax[0].set_ylabel("Normalized signal (a.u.)")
+fig.suptitle("Germanium")
 plt.tight_layout()
 plt.show()
 
 
 #------------------
-# Germanium results
+# Silicon fit: PC, R > 0
 #------------------
-Eg_Ge = np.array([
-    Eg_Ge_PC_pos,
-    Eg_Ge_PC_neg,
-    Eg_Ge_T_pos
-])
+E = E_Si_pos
+y = PC_Si[Si_pos]
 
-Eg_Ge_mean = np.mean(Eg_Ge)
-Eg_Ge_std = np.std(Eg_Ge)
+baseline = (E > 0.9) & (E < 1.0)
+edge = (E > 1.09) & (E < 1.21)
 
-print("\nGermanium results:")
-print(f"Photoconductivity (R > 0): {Eg_Ge_PC_pos:.4f} eV")
-print(f"Photoconductivity (R < 0): {Eg_Ge_PC_neg:.4f} eV")
-print(f"Transmission      (R > 0): {Eg_Ge_T_pos:.4f} eV")
+b_PC_pos = np.mean(y[baseline])
+m_PC_pos, q_PC_pos = np.polyfit(E[edge], y[edge], 1)
 
-print(f"Mean band gap: {Eg_Ge_mean:.4f} eV")
-print(f"Standard deviation: {Eg_Ge_std:.4f} eV")
-print(f"Eg = ({Eg_Ge_mean:.3f} ± {Eg_Ge_std:.3f}) eV")
-
-#------------------
-# Silicon fits
-#------------------
-T_Si_pos = T_Si[mask_Si_pos]
-T_Si_neg = T_Si[mask_Si_neg]
-PC_Si_pos = PC_Si[mask_Si_pos]
-PC_Si_neg = PC_Si[mask_Si_neg]
-
-# Photoconductivity (R > 0)
-Eg_Si_PC_pos, c4, m4, q4 = gap_fit(
-    E_Si_pos, PC_Si_pos,
-    (0.80, 1.00), (1.10, 1.25)
-)
-
-# Photoconductivity (R < 0)
-mask_bg = (E_Si_neg >= 0.80) & (E_Si_neg <= 1.03)
-c5 = np.min(PC_Si_neg[mask_bg])
-
-mask_front = (E_Si_neg >= 1.02) & (E_Si_neg <= 1.16)
-m5, q5 = np.polyfit(E_Si_neg[mask_front],
-                    PC_Si_neg[mask_front], 1)
-
-Eg_Si_PC_neg = (c5 - q5) / m5
-
-# Transmission (R > 0)
-Eg_Si_T_pos, c6, m6, q6 = gap_fit(
-    E_Si_pos, T_Si_pos,
-    (0.80, 1.00), (1.10, 1.25)
-)
-
-# Transmission (R < 0)
-mask_bg = (E_Si_neg >= 0.80) & (E_Si_neg <= 1.05)
-c7 = np.max(T_Si_neg[mask_bg])
-
-mask_front = (E_Si_neg >= 1.07) & (E_Si_neg <= 1.23)
-m7, q7 = np.polyfit(E_Si_neg[mask_front],
-                    T_Si_neg[mask_front], 1)
-
-Eg_Si_T_neg = (c7 - q7) / m7
+Eg_Si_PC_pos = (b_PC_pos - q_PC_pos) / m_PC_pos
+E_fit_PC_pos = np.linspace(Eg_Si_PC_pos - 0.07, E[edge].max() + 0.07, 100)
 
 
 #------------------
-# Silicon spectra and fits
+# Silicon fit: PC, R < 0
 #------------------
-fig, ax = plt.subplots(1, 2, figsize=(12, 5))
+E = E_Si_neg
+y = PC_Si[Si_neg]
 
-# R > 0
-ax[0].plot(E_Si_pos, T_Si_pos,
-           marker="s", markersize=3, label="Transmission")
-ax[0].plot(E_Si_pos, PC_Si_pos,
-           marker="s", markersize=3, label="Photoconductivity")
+baseline = (E > 0.965) & (E < 0.99)
+edge = (E > 1.06) & (E < 1.18)
 
-# Photoconductivity fit
-x4 = np.linspace(1.02, 1.27, 100)
+b_PC_neg = np.mean(y[baseline])
+m_PC_neg, q_PC_neg = np.polyfit(E[edge], y[edge], 1)
 
-ax[0].hlines(c4, 0.80, 1.20,
-             colors="black", linewidth=0.8)
-ax[0].plot(x4, m4*x4 + q4,
-           color="black", linewidth=0.8)
-
-# Transmission fit
-x6 = np.linspace(1.00, 1.30, 100)
-
-ax[0].hlines(c6, 0.80, 1.20,
-             colors="black", linewidth=0.8)
-ax[0].plot(x6, m6*x6 + q6,
-           color="black", linewidth=0.8)
-
-ax[0].set_title("Silicon (R > 0)")
-
-
-# R < 0
-ax[1].plot(E_Si_neg, T_Si_neg,
-           marker="s", markersize=3, label="Transmission")
-ax[1].plot(E_Si_neg, PC_Si_neg,
-           marker="s", markersize=3, label="Photoconductivity")
-
-# Photoconductivity fit
-x5 = np.linspace(0.98, 1.17, 100)
-
-ax[1].hlines(c5, 0.80, 1.15,
-             colors="black", linewidth=0.8)
-ax[1].plot(x5, m5*x5 + q5,
-           color="black", linewidth=0.8)
-
-# Transmission fit
-x7 = np.linspace(1.00, 1.25, 100)
-
-ax[1].hlines(c7, 0.80, 1.20,
-             colors="black", linewidth=0.8)
-ax[1].plot(x7, m7*x7 + q7,
-           color="black", linewidth=0.8)
-
-ax[1].set_title("Silicon (R < 0)")
+Eg_Si_PC_neg = (b_PC_neg - q_PC_neg) / m_PC_neg
+E_fit_PC_neg = np.linspace(Eg_Si_PC_neg - 0.07, E[edge].max() + 0.07, 100)
 
 
 #------------------
-# Band gap intersections
+# Silicon fit: T, R > 0
 #------------------
-ax[0].axvline(Eg_Si_PC_pos, color="tab:orange",
-              linestyle="--", linewidth=1,
-              label=f"$E_g$ (PC) = {Eg_Si_PC_pos:.3f} eV")
+E = E_Si_pos
+y = T_Si[Si_pos]
 
-ax[0].axvline(Eg_Si_T_pos, color="tab:blue",
-              linestyle="--", linewidth=1,
-              label=f"$E_g$ (T) = {Eg_Si_T_pos:.3f} eV")
+baseline = (E > 1.04) & (E < 1.09)
+edge = (E > 1.12) & (E < 1.215)
 
-ax[1].axvline(Eg_Si_PC_neg, color="tab:orange",
-              linestyle="--", linewidth=1,
-              label=f"$E_g$ (PC) = {Eg_Si_PC_neg:.3f} eV")
+b_T_pos = np.mean(y[baseline])
+m_T_pos, q_T_pos = np.polyfit(E[edge], y[edge], 1)
 
-ax[1].axvline(Eg_Si_T_neg, color="tab:blue",
-              linestyle="--", linewidth=1,
-              label=f"$E_g$ (T) = {Eg_Si_T_neg:.3f} eV")
+Eg_Si_T_pos = (b_T_pos - q_T_pos) / m_T_pos
+E_fit_T_pos = np.linspace(Eg_Si_T_pos - 0.07, E[edge].max() + 0.07, 100)
 
 
-# Plot settings
-for axis in ax:
-    axis.set_xlabel("Energy (eV)")
-    axis.set_ylabel("Normalized signal")
-    axis.set_xlim(0.75, 2.20)
-    axis.set_ylim(0, 1.70)
-    axis.legend()
-    axis.grid(alpha=0.3)
+#------------------
+# Silicon fit: T, R < 0
+#------------------
+E = E_Si_neg
+y = T_Si[Si_neg]
 
+baseline = (E > 1.02) & (E < 1.06)
+edge = (E > 1.11) & (E < 1.19)
+
+b_T_neg = np.mean(y[baseline])
+m_T_neg, q_T_neg = np.polyfit(E[edge], y[edge], 1)
+
+Eg_Si_T_neg = (b_T_neg - q_T_neg) / m_T_neg
+E_fit_T_neg = np.linspace(Eg_Si_T_neg - 0.07, E[edge].max() + 0.07, 100)
+
+
+#------------------
+# Silicon spectrum
+#------------------
+fig, ax = plt.subplots(1, 2, figsize=(12, 5), sharey=True)
+
+# Positive angles: spectra
+ax[0].plot(E_Si_pos, T_Si[Si_pos], "s-", markersize=3, label="Transmission")
+ax[0].plot(E_Si_pos, PC_Si[Si_pos], "s-", markersize=3, label="Photoconductivity")
+
+# Positive angles: fit lines
+ax[0].plot(E_fit_T_pos, m_T_pos * E_fit_T_pos + q_T_pos, "k-", lw=1.3)
+ax[0].plot(E_fit_PC_pos, m_PC_pos * E_fit_PC_pos + q_PC_pos, "k-", lw=1.3)
+
+# Positive angles: horizontal lines
+ax[0].hlines(b_T_pos, 0.98, Eg_Si_T_pos + 0.05, colors="k", lw=1.3)
+ax[0].hlines(b_PC_pos, 0.92, Eg_Si_PC_pos + 0.05, colors="k", lw=1.3)
+
+# Positive angles: threshold lines
+ax[0].axvline(Eg_Si_T_pos, color="tab:blue", ls="--", lw=1.3,
+              label=f"T: Eg = {Eg_Si_T_pos:.3f} eV")
+ax[0].axvline(Eg_Si_PC_pos, color="tab:orange", ls="--", lw=1.3,
+              label=f"PC: Eg = {Eg_Si_PC_pos:.3f} eV")
+
+ax[0].set_title("R > 0")
+
+
+# Negative angles: spectra
+ax[1].plot(E_Si_neg, T_Si[Si_neg], "s-", markersize=3, label="Transmission")
+ax[1].plot(E_Si_neg, PC_Si[Si_neg], "s-", markersize=3, label="Photoconductivity")
+
+# Negative angles: fit lines
+ax[1].plot(E_fit_T_neg, m_T_neg * E_fit_T_neg + q_T_neg, "k-", lw=1.3)
+ax[1].plot(E_fit_PC_neg, m_PC_neg * E_fit_PC_neg + q_PC_neg, "k-", lw=1.3)
+
+# Negative angles: horizontal lines
+ax[1].hlines(b_T_neg, 0.98, Eg_Si_T_neg + 0.05, colors="k", lw=1.3)
+ax[1].hlines(b_PC_neg, 0.92, Eg_Si_PC_neg + 0.05, colors="k", lw=1.3)
+
+# Negative angles: threshold lines
+ax[1].axvline(Eg_Si_T_neg, color="tab:blue", ls="--", lw=1.3,
+              label=f"T: Eg = {Eg_Si_T_neg:.3f} eV")
+ax[1].axvline(Eg_Si_PC_neg, color="tab:orange", ls="--", lw=1.3,
+              label=f"PC: Eg = {Eg_Si_PC_neg:.3f} eV")
+
+ax[1].set_title("R < 0")
+
+
+for ax_i in ax:
+    ax_i.set_xlabel("Photon energy (eV)")
+    ax_i.set_xlim(0.9, 1.5)
+    ax_i.grid(alpha=0.3)
+    ax_i.legend()
+
+ax[0].set_ylabel("Normalized signal (a.u.)")
+fig.suptitle("Silicon")
 plt.tight_layout()
 plt.show()
-
-
-#------------------
-# Silicon results
-#------------------
-Eg_Si = np.array([
-    Eg_Si_PC_pos,
-    Eg_Si_PC_neg,
-    Eg_Si_T_pos,
-    Eg_Si_T_neg
-])
-
-Eg_Si_mean = np.mean(Eg_Si)
-Eg_Si_std = np.std(Eg_Si)
-
-print("\nSilicon results:")
-print(f"Photoconductivity (R > 0): {Eg_Si_PC_pos:.4f} eV")
-print(f"Photoconductivity (R < 0): {Eg_Si_PC_neg:.4f} eV")
-print(f"Transmission      (R > 0): {Eg_Si_T_pos:.4f} eV")
-print(f"Transmission      (R < 0): {Eg_Si_T_neg:.4f} eV")
-
-print(f"Mean band gap: {Eg_Si_mean:.4f} eV")
-print(f"Standard deviation: {Eg_Si_std:.4f} eV")
-print(f"Eg = ({Eg_Si_mean:.3f} ± {Eg_Si_std:.3f}) eV")

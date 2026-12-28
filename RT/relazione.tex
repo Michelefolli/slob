@@ -5,6 +5,7 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{url}
 \title{RT Experiment}
 \author{Leonardo Aielli, Michele Folli, Pietro Garavini}
 \date{November 2026}
@@ -17,9 +18,11 @@
 \begin{document}
 
 \maketitle
-\section{Abstract}
-The aim of this work is to determine the temperature dependence of the resistivity of three different materials: Germanium, Nickel and Copper. For the two metals we find a nearly linear relation, with temperature coefficients $\beta_{\rm Ni}=(5.4\,\pm\, 0.2)\times 10^{-3}$~K$^{-1}$ and $\beta_{\rm Cu}=(4.01\,\pm\, 0.10)\times 10^{-3}$~K$^{-1}$. For the semiconductor (Ge) we find a power law $R\propto T^{\alpha}$ at low temperature (extrinsic region, $\alpha=(1.39\,\pm\,0.12)$) followed by an exponential law at high temperature (intrinsic region), from which we obtain an estimate of the energy gap at 0K, $E_g(0)=(0.5968\,\pm\,0.0011)$~eV.\par
-As a second objective, this work compares two methods of measuring resistances, the 2-wire and the 4-wire connection, on six wires of unknown materials. The 4-wire method gives intercepts compatible with zero (at most $0.16\,\Omega$), while the 2-wire method shows a parasitic resistance of $0.17$--$0.47\,\Omega$. From the 4-wire slopes we obtain the resistivities of the wires and propose possible materials.
+\begin{abstract}
+    The aim of this work is to determine the temperature dependence of the resistivity of three different materials: Germanium, Nickel and Copper. For the two metals we find a nearly linear relation, with temperature coefficients $\beta_{\rm Ni}=(5.4\,\pm\, 0.2)\times 10^{-3}$~K$^{-1}$ and $\beta_{\rm Cu}=(4.01\,\pm\, 0.10)\times 10^{-3}$~K$^{-1}$. For the semiconductor (Ge) we find a power law $R\propto T^{\alpha}$ at low temperature (extrinsic region, $\alpha=1.51$ on cooling and $1.26$ on heating) followed by an exponential law at high temperature (intrinsic region), from which we obtain an apparent energy gap at 0~K of about $0.60$~eV, lower than the literature value because of systematic effects.\par
+As a second objective, this work compares two methods of measuring resistances, the 2-wire and the 4-wire connection, on six wires of unknown materials. The 2-wire method shows a parasitic resistance of about $0.3\,\Omega$ for all the wires, while with the 4-wire method the residual intercept is at most $0.024\,\Omega$, within the accuracy of the instrument. From the slopes we obtain the resistivities of the wires and propose possible materials.
+\end{abstract}
+
 \section{Introduction}
 For a homogeneous conductor of length $L$ and cross-section $S$, the resistance is
 \begin{equation}
@@ -39,27 +42,28 @@ R(t) = R_0\,(1+\beta t), \qquad \beta = \frac{\Delta R}{R_0\,\Delta T},
 \end{equation}
 where $t$ is the temperature in $^\circ$C, $R_0$ is the resistance at $0\,^\circ$C ($T_0=273.15$~K) and $\beta$ is the temperature coefficient, independent of sample geometry. 
 \subsection{Doped semiconductors}
+\label{sec:semi}
 
 In a doped semiconductor the carrier density also depends on temperature, giving two regimes.
 
 \paragraph{Extrinsic region} (low $T$). Here $n \approx N_d \gg n_i(T)$, with $N_d$ the donor concentration and $n_i$ the intrinsic carrier density. The density is constant and the behaviour is metal-like, dominated by the mobility:
 \begin{equation}
-R \propto T^{\alpha}, \qquad \alpha \approx 1.5 \quad \text{for Ge},
+R \propto T^{\alpha}, \qquad \alpha \approx 1.5 \quad \text{for Ge \cite{handout}},
 \end{equation}
 so $\ln R$ versus $\ln T$ is a straight line of slope $\alpha$.
 
-\paragraph{Intrinsic region} (high $T$). Thermally generated electron--hole pairs, $n_i \propto \exp[-E_g/(2kT)]$, dominate over the dopants ($n \approx p = n_i \gg N_d$). The exponential term overwhelms the weak $T$-dependence of the mobilities, so
+\paragraph{Intrinsic region} (high $T$). Thermally generated electron--hole pairs, $n_i \propto \exp[-E_g/(2kT)]$, dominate over the dopants ($n \approx p = n_i \gg N_d$) \cite{morin}. The exponential term overwhelms the weak $T$-dependence of the mobilities, so
 \begin{equation}
 R \propto \exp\!\left(\frac{E_g}{2kT}\right) \quad\Longrightarrow\quad \ln R = \text{const} + \frac{E_g}{2k}\,\frac{1}{T},
 \end{equation}
-with $k = 8.617\times10^{-5}$~eV/K. Since $E_g(T) \simeq E_g(0) + aT$, the slope of $\ln R$ versus $1/T$ gives $E_g(T{=}0)/(2k)$. The transition between the two regions moves to higher temperature with increasing dopant concentration, and the resistance has a maximum at the crossover.
+with $k = 8.617\times10^{-5}$~eV/K. Since $E_g(T) \simeq E_g(0) + aT$, the slope of $\ln R$ versus $1/T$ gives $E_g(0)/(2k)$, where $E_g(0)$ is the \emph{linear} extrapolation of the gap to $T=0$. The transition between the two regions moves to higher temperature with increasing dopant concentration, and the resistance has a maximum at the crossover.
 
 \subsection{Two-wire and four-wire measurements}
-In a 2-wire measurement the voltmeter reads the voltage across the sample plus the drops on the cables and contacts, so $V = I\,(R_x + R_{\rm par})$ and $R$ is overestimated by the parasitic resistance $R_{\rm par}$. In the 4-wire method the current and voltage leads are separate, the voltmeter draws a negligible current and $R_{\rm par}$ drops out. For a wire of length $L$ between the voltage contacts the voltage grows linearly with $L$,
+In a 2-wire measurement the voltmeter reads the voltage across the sample plus the drops on the cables and contacts, so $V = I\,(R_x + R_{\rm par})$ and $R$ is overestimated by the parasitic resistance $R_{\rm par}$. In the 4-wire method the current and voltage leads are separate, the voltmeter draws a negligible current and $R_{\rm par}$ drops out \cite{keithley}. For a wire of length $L$ between the voltage contacts the voltage grows linearly with $L$,
 \begin{equation}
 V = a + b\,L, \qquad b = \frac{\rho\, I}{S}, \qquad S=\frac{\pi d^2}{4},
 \end{equation}
-where $d$ is the wire diameter. The ideal intercept is $a=0$; in the 2-wire case $a = I R_{\rm par}$.
+where $d$ is the wire diameter. The ideal intercept is $a=0$; in the 2-wire case $a = I R_{\rm par}$. A constant $R_{\rm par}$ changes the intercept but not the slope, so the resistivity can be obtained from the slope with both methods.
 
 \section{Materials and Methods}
 \subsection*{Experimental Apparatus}
@@ -70,19 +74,38 @@ All four channels were connected to a LabPro Interface, a DAQ device itself conn
 The samples were then put into a dewar where they were first cooled by pouring liquid nitrogen into the dewar and then heated by the Control Unit to measure
 their behavior during a temperature sweep.
 For the second part of the experiment we used 6 wires (A--F) of different unknown materials and diameters as samples and a SMU Keithley 2400 as a current generator and voltage analyzer.
-For length measurements we used a caliber (for the diameters) and a ruler (for the lengths of the wires).
+For length measurements we used a caliper (for the diameters) and a ruler (for the lengths of the wires).
 \subsection*{Acquisition Procedure}
-First we measured the resistance at room temperature with the 2-wire and 4-wire method (to compare the effectiveness of the methods), and set up LoggerPro to divide the outputs by the 4-wire measure, so as to visualize the reduced resistance $R/R_{\rm ref}$ and
-better compare the measurements between the samples. For the temperature sweep we acquired measures with a sampling rate of 0.2 samples/s (one every 5 seconds).
+The procedure follows the laboratory guides \cite{labbook,part2}.
+First we measured the resistance at room temperature ($T_0=299$~K) with the 2-wire method, using a multimeter, and with the 4-wire method, using the Control Unit (to compare the effectiveness of the methods), and set up LoggerPro to divide the outputs by the 4-wire value ($R_{\rm ref}$), so as to visualize the reduced resistance $R/R_{\rm ref}$ and
+better compare the measurements between the samples. For the temperature sweep we acquired data with a sampling rate of 0.2 samples/s (one every 5 seconds).
 Then, we poured the liquid nitrogen into the dewar and started the cooling ramp. When the temperature hit about 95~K we turned on the heater of the Control Unit, starting the heating ramp,
 until we reached 300~K, where we removed the liquid nitrogen from the dewar and continued heating until about 430~K, where we stopped the acquisition.\par
 In the second part, we took five measurements for each wire with the 2-wire method, as well as with the 4-wire, varying the distance between the points of contact. The current was fixed at $I=10$~mA.
  
 \section{Results}
+\subsection*{Room temperature resistance of the samples}
+The resistances of the three samples measured at $T_0=299$~K with the two methods are shown in Table~\ref{tab:r0}. The 2-wire value is always higher, because it includes the resistance of cables and contacts. The difference is smallest for Cu and by far largest for Ge, where it is more than ten times the resistance of the sample: this is expected, since it is difficult to obtain a low resistance contact between a metal and a semiconductor \cite{handout}. For Ge a 2-wire measurement would therefore give essentially the resistance of the contacts.
+\begin{table}[H]
+\centering
+\begin{tabular}{l c c c}
+\toprule
+Sample & 2-wire ($\Omega$) & 4-wire ($\Omega$) & Difference ($\Omega$)\\
+\midrule
+Ge ($R_1$) & $1.6\times10^{3}$ & 130 & $\approx1.5\times10^{3}$\\
+Ni ($R_2$) & 22.6 & 6.3 & 16.3\\
+Cu ($R_3$) & 2.6 & 2.333 & 0.3\\
+\bottomrule
+\end{tabular}
+\caption{Resistance of the three samples at $T_0=299$~K, measured with the 2-wire and 4-wire methods, and their difference (cables and contacts).}
+\label{tab:r0}
+\end{table}
+
 \subsection*{Metal RT dependence}
 For Nickel and Copper we observe the expected nearly linear relation between temperature and resistance, as shown in Figure~\ref{fig:metals}.
-\par In particular the linear fits give $\beta_{\rm Cu}=(4.01\,\pm\, 0.10)\times 10^{-3}$~K$^{-1}$ and $\beta_{\rm Ni}=(5.4\,\pm\, 0.2)\times 10^{-3}$~K$^{-1}$ (average of cooling and heating ramps). 
- In the Cu sample, cooling and heating points are for the most part overlapping each other, and the difference between the fits is due to less points taken for the cooling ramp.
+\par In particular the linear fits give $\beta_{\rm Cu}=(4.01\,\pm\, 0.10)\times 10^{-3}$~K$^{-1}$ and $\beta_{\rm Ni}=(5.4\,\pm\, 0.2)\times 10^{-3}$~K$^{-1}$ (average of the cooling and heating ramps, the uncertainty is half of their difference).
+The tabulated coefficient of Cu, $3.93\times10^{-3}$~K$^{-1}$ at $20\,^\circ$C \cite{hyperphysics}, corresponds to $4.27\times10^{-3}$~K$^{-1}$ when referred to $0\,^\circ$C, while for pure Ni the mean value between 0 and $100\,^\circ$C is about $6.6\times10^{-3}$~K$^{-1}$ \cite{isa_ni}. Both our values are lower, but Ni has the larger coefficient, as expected.
+\par In the Cu sample the cooling and heating points overlap for the most part. The two fits differ because they cover different temperature ranges (120--300~K for cooling, 120--420~K for heating) and the data are slightly curved, so the slope depends on the fit interval. In the Ni sample the two ramps are separated by about 10\%. At the beginning of the cooling ramp the Ni signal increases by about 6\% in one step while the temperature reading is constant, and it returns to the initial value at 300~K during the heating ramp: this suggests an instrumental offset during the cooling ramp rather than a property of the material. Moreover the resolution of the interface (1.2~mV) is about 2\% of the Ni signal at room temperature.
 \begin{figure}[H]
 \centering
 \safefig{Cu_RT.png}{0.48}\hfill\safefig{Ni_RT.png}{0.48}
@@ -91,8 +114,26 @@ For Nickel and Copper we observe the expected nearly linear relation between tem
 \end{figure}
 
 \subsection*{Germanium RT curve}
-For the Germanium sample the RT characterization is presented in Figure~\ref{fig:ge}. As predicted by theory, at low temperature its behaviour follows that of a metal, $R\propto T^{\alpha}$: the fit of $\ln R$ on $\ln T$ (Figure~\ref{fig:ge}, right) gives $\alpha=(1.39\,\pm\,0.12)$ (average of the two ramps), which is compatible with the theoretical value of 1.5.
-In the intrinsic region, the fit of $\ln R$ on $1/T$ gives a slope $E_g/2k= (3462.9\,\pm\,6.6)$~K, so that $E_g(0)=(0.5968\,\pm\,0.0011)$~eV. By comparing it with the theoretical value of 0.74 eV, we have a noticeable difference, which we can hypothesize to be due to metal-semiconductor contacts on the sample. 
+The reduced resistance of the Germanium sample is shown in Figure~\ref{fig:ge} (top left). Unlike the metals, it does not increase over the whole temperature range: it rises up to a maximum and then drops rapidly. These are the two regions described in Section~\ref{sec:semi}: extrinsic below the maximum and intrinsic above it. We fitted them separately, and the results are collected in Table~\ref{tab:ge}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{l l c c c}
+\toprule
+Region & Ramp & Fit range (K) & Result & Expected\\
+\midrule
+Extrinsic & cooling & 120--220 & $\alpha=1.512\pm0.006$ & 1.5\\
+Extrinsic & heating & 120--220 & $\alpha=1.265\pm0.004$ & 1.5\\
+Intrinsic & heating & 360--430 & $E_g(0)=(0.597\pm0.001)$~eV & 0.79~eV\\
+\bottomrule
+\end{tabular}
+\caption{Results of the fits for Germanium. The errors are only statistical. The expected $E_g(0)$ is the linear extrapolation.}
+\label{tab:ge}
+\end{table}
+
+\paragraph{Extrinsic region.} Here the number of carriers is constant and the resistance follows the mobility, $R\propto T^{\alpha}$, so $\alpha$ is the slope of $\ln R$ versus $\ln T$ (Figure~\ref{fig:ge}, top right). The cooling ramp agrees with the expected value of 1.5 \cite{handout}, while the heating ramp gives a lower one. The two results differ by much more than their statistical errors, so the uncertainty is dominated by a systematic difference between the ramps.
+
+\paragraph{Intrinsic region.} Here the number of carriers grows exponentially with temperature, and the slope of $\ln R$ versus $1/T$ (Figure~\ref{fig:ge}, bottom) is $E_g(0)/2k$. Only the heating ramp can be used, because the cooling ramp starts at 300~K. The slope is $(3462.9\pm6.6)$~K, which gives $E_g(0)=(0.597\pm0.001)$~eV. The result depends on the fit range: moving the lower limit between 320 and 400~K changes it between 0.57 and 0.60~eV, much more than the statistical error.
 
 \begin{figure}[H]
 \centering
@@ -102,13 +143,20 @@ In the intrinsic region, the fit of $\ln R$ on $1/T$ gives a slope $E_g/2k= (346
 \label{fig:ge}
 \end{figure}
 
+\paragraph{Comparison with the literature.} The gap of Germanium decreases with temperature as $E_g(T)=0.742-4.8\times10^{-4}\,T^2/(T+235)$~eV \cite{varshni,ioffe}, so its true value at 0~K is 0.742~eV. Our fit, however, does not measure this value directly. It assumes that the gap is linear in $T$, and extends to $T=0$ the straight line that describes the gap around 400~K. Applied to the literature formula, the same procedure gives about 0.79~eV, which is the value to compare with ours. Our result is about 25\% lower.
+
+\par A likely cause for the observed discrepancy is the temperature measurement. The maximum of $R$ is a property of the sample, so it should appear at the same temperature in both ramps, but we find it at 289~K on cooling and at 262~K on heating. This means that during the ramps the thermometer and the sample were not at the same temperature. The same effect can explain the two different values of $\alpha$.
+
 \subsection*{2-wire vs 4-wire method}
 For this second part, the measurements obtained with the two methods for the voltage across different lengths of the six wires are presented in Figure~\ref{fig:wires}, and the fit results in Table~\ref{tab:wires}.\par
-The expected fit should give an intercept of zero. For the 4-wire method the intercepts are at most $0.16\,\Omega$ and compatible with zero within $2.4\sigma$ for all wires, while for the 2-wire method they are $0.17$--$0.47\,\Omega$ and incompatible with zero for wires A, C and F (more than $14\sigma$) and E ($4.6\sigma$). We attribute the 2-wire offset to the parasitic resistance of cables and contacts. The 4-wire intercept is smaller than the 2-wire one in all six cases, confirming the efficacy of the 4-wire method. The slopes of the two methods agree within $2\%$ for wires A, C, D and E, and within $6\%$ for F. The B wire has the largest difference between the slopes (18\%), mainly for the last point in the graph.
+The points recorded at $L=103.5$~cm (open symbols in Figure~\ref{fig:wires}) were not used in the fits. In the 4-wire data, for all five wires measured at this distance (A, C, D, E and F), the voltage is lower than the line defined by the other points, and corresponds to a distance of 98.8--100.4~cm. Since the nominal length of the wires is 1~m \cite{part2}, we conclude that this length was not measured correctly. For consistency the same points were also excluded from the 2-wire data, including the one of wire B, which instead lies above the line. Including them would lower the 4-wire slopes of these five wires by 4--7\%.
+
+\par The ideal intercept is zero. With the 2-wire method we find $0.29$--$0.33\,\Omega$, incompatible with zero for all the wires. The value is almost the same for the six wires, as expected if it is due to the cables and contacts, which are common to all the measurements. With the 4-wire method the intercepts are more than ten times smaller, at most $0.024\,\Omega$. They are all positive and for some wires larger than their statistical error, but they are within the offset accuracy of the instrument on the 200~mV range, $300~\mu$V \cite{keithley}, which corresponds to $0.03\,\Omega$ at 10~mA. This confirms the efficacy of the 4-wire method.
+\par The slopes of the two methods agree within $2\%$ for wires A--E, and within $6\%$ (less than one standard deviation) for F, as expected for a constant parasitic resistance.
 \begin{figure}[H]
 \centering
 \safefig{wires_fits.png}{0.98}
-\caption{Voltage as a function of the distance between the contacts for the six wires, 2-wire (red) and 4-wire (blue), with the linear fits.}
+\caption{Voltage as a function of the distance between the contacts for the six wires, 2-wire (red, 2P) and 4-wire (blue, 4P), with the linear fits. The open circles are the points at 103.5~cm, not included in the fits.}
 \label{fig:wires}
 \end{figure}
 
@@ -119,42 +167,71 @@ The expected fit should give an intercept of zero. For the 4-wire method the int
  & \multicolumn{2}{c}{$b/I$ ($\Omega$/m)} & \multicolumn{2}{c}{$a/I$ ($\Omega$)}\\
 Wire & 2-wire & 4-wire & 2-wire & 4-wire\\
 \midrule
-A & $0.59\pm0.03$ & $0.59\pm0.02$ & $0.33\pm0.02$ & $0.034\pm0.016$\\
-B & $1.53\pm0.14$   & $1.250\pm0.014$ & $0.17\pm0.10$   & $0.017\pm0.009$\\
-C & $1.17\pm0.03$ & $1.18\pm0.04$ & $0.35\pm0.02$ & $0.06\pm0.03$\\
-D & $2.4\pm0.2$   & $2.45\pm0.06$   & $0.37\pm0.14$   & $0.08\pm0.05$\\
-E & $4.91\pm0.15$   & $4.94\pm0.15$   & $0.47\pm0.10$   & $0.16\pm0.11$\\
-F & $0.31\pm0.03$ & $0.327\pm0.006$ & $0.31\pm0.02$ & $0.010\pm0.004$\\
+A & $0.645\pm0.007$ & $0.637\pm0.004$ & $0.297\pm0.004$ & $0.009\pm0.002$\\
+B & $1.263\pm0.009$ & $1.250\pm0.014$ & $0.302\pm0.005$ & $0.017\pm0.009$\\
+C & $1.223\pm0.013$ & $1.244\pm0.004$ & $0.327\pm0.008$ & $0.023\pm0.003$\\
+D & $2.611\pm0.007$ & $2.562\pm0.006$ & $0.306\pm0.004$ & $0.024\pm0.004$\\
+E & $5.20\pm0.12$ & $5.207\pm0.014$ & $0.33\pm0.07$ & $0.024\pm0.009$\\
+F & $0.36\pm0.02$ & $0.340\pm0.003$ & $0.288\pm0.014$ & $0.004\pm0.002$\\
 \bottomrule
 \end{tabular}
 \caption{Results of the fits $V=a+bL$ for the two methods ($I=10$~mA).}
 \label{tab:wires}
 \end{table}
 
-The resistivity of each wire was then calculated from the 4-wire slope as
+The resistivity of each wire was then calculated from the slope as
 \begin{equation}
     \rho = \frac{V}{L}\,\frac{\pi d^2}{4I},
 \end{equation}
 where $V/L$ is the slope $b$ given by the linear fit, $d$ is the diameter of the sample wire and $I$ is the generator current (fixed at $10$~mA, uncertainty is negligible).
-Results of these calculations and possible hypotheses on the unknown materials are shown in Table~\ref{tab:rho}. 
-Comparing results with literature resistivity tables we find: wires A and C compatible with manganin (Cu-Mn-Ni alloy), D and E with stainless steel, and F with iron (platinum has a similar resistivity, about $1.06\times10^{-7}~\Omega$m, but giving the cost of the material is highly unlikely).
-\par We didn't found any material which has a resistivity compatible with wire B's one. Its value is about 10\% bigger than the upper limit of the closest material which is constantan (Cu-Ni alloy, usually about $4.9\times10^{-7}~\Omega$), and it could be a measurement error in diameter or distance between contacts. 
+The results are shown in Table~\ref{tab:rho}, with possible hypotheses on the unknown materials. The 2-wire and 4-wire resistivities are similar; for the comparison with the literature we use the 4-wire ones, which are not affected by variations of the contact resistance between one measurement and the next.
+\par The error on $\rho$ includes an uncertainty of 0.005~mm on the diameter. Since $\rho\propto d^2$ the result is very sensitive to $d$: an error of 0.02~mm would change $\rho$ by 4\% for wire A and by 10\% for wire E.
+\par Comparing the results with the literature we find:
+\begin{itemize}
+\item wire A is compatible with constantan (Cu-Ni alloy, $4.9\times10^{-7}~\Omega$m with a tolerance of 10\% \cite{hyperphysics,isa_const});
+\item wire C is compatible with both constantan and manganin (Cu-Mn-Ni alloy), for which the sources give $4.8\times10^{-7}~\Omega$m \cite{hyperphysics} and $4.3\times10^{-7}~\Omega$m \cite{isa_mang};
+\item wire B is 13\% above the nominal value of constantan, which is the closest material, and slightly above the upper limit of its tolerance. Since the two methods give the same slope, an error on the diameter is more likely than one on the distance: with $d=0.71$~mm instead of 0.75~mm the resistivity would agree with constantan;
+\item wire D is compatible with stainless steel (AISI 304, $7.2\times10^{-7}~\Omega$m \cite{steel}). Wire E is 9\% lower, a difference that can be explained by the uncertainty on its small diameter;
+\item wire F is close to iron ($0.97\times10^{-7}~\Omega$m \cite{hyperphysics}), but 16\% higher, which suggests impure iron or a low-alloy steel. Platinum has a similar resistivity ($1.06\times10^{-7}~\Omega$m \cite{hyperphysics}), but it is highly unlikely given the cost of the material. A test with a magnet would distinguish the two.
+\end{itemize}
+
 
 \begin{table}[H]
 \centering
 \begin{tabular}{c c c c l}
 \toprule
-Wire & $d$ (mm) & $b/I$ ($\Omega$/m) & $\rho$ ($10^{-7}\,\Omega$m) & Hypothesis\\
+ & & \multicolumn{2}{c}{$\rho$ ($10^{-7}\,\Omega$m)} & \\
+Wire & $d$ (mm) & 2-wire & 4-wire & Hypothesis\\
 \midrule
-A & 1.00 & $0.59\pm0.02$ & $4.66\pm0.17$ & manganin\\
-B & 0.75 & $1.250\pm0.014$ & $5.52\pm0.10$ & constantan (closest, but not compatible)\\
-C & 0.70 & $1.18\pm0.04$ & $4.53\pm0.15$ & manganin\\
-D & 0.60 & $2.45\pm0.06$   & $6.9\pm0.2$ & stainless steel\\
-E & 0.40 & $4.94\pm0.15$   & $6.2\pm0.2$ & stainless steel\\
-F & 0.65 & $0.327\pm0.006$ & $1.08\pm0.03$ & iron \\
+A & 1.00 & $5.06\pm0.08$ & $5.00\pm0.06$ & constantan\\
+B & 0.75 & $5.58\pm0.08$ & $5.52\pm0.10$ & constantan (closest)\\
+C & 0.70 & $4.71\pm0.08$ & $4.79\pm0.07$ & constantan or manganin\\
+D & 0.60 & $7.38\pm0.12$ & $7.24\pm0.12$ & stainless steel\\
+E & 0.40 & $6.5\pm0.2$ & $6.54\pm0.16$ & stainless steel\\
+F & 0.65 & $1.20\pm0.08$ & $1.13\pm0.02$ & impure iron or low-alloy steel\\
 \bottomrule
 \end{tabular}
-\caption{Resistivity of the six wires from the 4-wire slope, and hypotheses on the materials.}
+\caption{Resistivity of the six wires from the 2-wire and 4-wire slopes, and hypotheses on the materials (based on the 4-wire values).}
 \label{tab:rho}
 \end{table}
+
+\section{Conclusions}
+We measured the temperature dependence of the resistance of copper, nickel and germanium between about 95 and 430~K. At room temperature the 2-wire resistance is higher than the 4-wire one for all three samples, by $0.3\,\Omega$ for copper and by about $1.5$~k$\Omega$ for germanium, so the 4-wire method is necessary for the semiconductor. Both metals show a nearly linear increase, with $\beta_{\rm Cu}=(4.01\pm0.10)\times10^{-3}$~K$^{-1}$ and $\beta_{\rm Ni}=(5.4\pm0.2)\times10^{-3}$~K$^{-1}$. These values are averages over wide temperature ranges and are lower than the tabulated ones; since the data are slightly curved, they depend on the interval chosen for the fit.
+Germanium shows the two regimes expected for a doped semiconductor. In the extrinsic region $R\propto T^{\alpha}$, with $\alpha=1.51$ on cooling and $1.26$ on heating: only the first is close to the expected value of 1.5. In the intrinsic region the resistance decreases exponentially, giving an apparent $E_g(0)\approx0.60$~eV. This is well below the literature value, by much more than the statistical error of the fit, so the result is limited by systematic effects. The different positions of the germanium maximum in the two ramps indicate that the sample and the thermometer were not in thermal equilibrium: a slower ramp and a check of the thermometer calibration would be the most useful improvements.\par
+In the second part, the 2-wire measurements of the six wires showed a parasitic resistance of about $0.3\,\Omega$, which the 4-wire connection reduced to at most $0.024\,\Omega$, within the accuracy of the instrument. Since a constant parasitic resistance changes the intercept and not the slope, the two methods give similar resistivities when several distances are measured; the 4-wire method is instead essential when a small resistance is obtained from a single measurement. The resistivities suggest copper-based resistance alloys for wires A, B and C (constantan, or possibly manganin for C), stainless steel for D and E, and impure iron or low-alloy steel for F. These identifications are tentative, because they are limited mainly by the uncertainty on the wire diameter, and because different alloys have similar resistivities.
+
+\begin{thebibliography}{99}
+\bibitem{handout} \emph{Misure di resistenza al variare della temperatura}, laboratory handout LT0003.
+\bibitem{labbook} \emph{RT Experiment 2026, Experimental procedure -- Part 1}, Laboratory of Condensed Matter Physics (2026).
+\bibitem{part2} \emph{RT Experiment 2026, Experimental procedure -- Summary, Part 2}, Laboratory of Condensed Matter Physics (2026).
+\bibitem{keithley} Keithley Instruments, \emph{2400 Series SourceMeter User's Manual}, 2400S-900-01 Rev.~G (2002), Section 2 and Appendix A.
+\bibitem{morin} F.~J.~Morin and J.~P.~Maita, \emph{Conductivity and Hall Effect in the Intrinsic Range of Germanium}, Phys. Rev. \textbf{94}, 1525 (1954).
+\bibitem{varshni} Y.~P.~Varshni, \emph{Temperature dependence of the energy gap in semiconductors}, Physica \textbf{34}, 149 (1967).
+\bibitem{ioffe} Ioffe Institute, \emph{NSM Archive: Germanium}, band structure and electrical properties, \url{https://www.ioffe.ru/SVA/NSM/Semicond/Ge/}.
+\bibitem{hyperphysics} HyperPhysics, \emph{Resistivity and Temperature Coefficient at 20 C}, Georgia State University, \url{https://hyperphysics.gsu.edu/hbase/Tables/rstiv.html}.
+\bibitem{isa_ni} Isabellenh\"utte, \emph{Super Pure Nickel}, data sheet, \url{https://www.isabellenhuette.com}.
+\bibitem{isa_const} Isabellenh\"utte, \emph{ISOTAN (CuNi44)}, data sheet, \url{https://www.isabellenhuette.com}.
+\bibitem{isa_mang} Isabellenh\"utte, \emph{MANGANIN (CuMn12Ni)}, data sheet, \url{https://www.isabellenhuette.com}.
+\bibitem{steel} Aerospace Metals, \emph{AISI Type 304 Stainless Steel}, data sheet, \url{https://www.aerospacemetals.com}.
+\end{thebibliography}
 \end{document}

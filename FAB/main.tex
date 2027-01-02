@@ -1,0 +1,659 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage[a4paper, margin=2cm]{geometry}
+\textwidth=450pt
+\oddsidemargin=0pt
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Fabrication of a perovskite photodetector by spin coating and bar coating}} \\[0.3cm] 
+    {\large \textbf{Garavini Pietro}} \\[0.3cm]
+    {\large \textbf{25/11/2026}}
+\end{center}
+
+\begin{abstract}
+Two photoconductive devices based on polycrystalline
+$\mathrm{PEA_2PbBr_4}$ thin films were fabricated using
+bar coating and spin coating to compare the influence
+of the deposition technique on their morphological
+and electrical properties.
+
+Optical microscopy revealed a more uniform film
+for the spin-coated device. Electrical characterization
+was performed through current-voltage and current-time
+measurements in dark conditions and under illumination
+at 385 nm. Both devices exhibited the expected
+photoconductive behaviour, with smaller deviations
+from the ohmic approximation for the bar-coated device.
+
+At an applied voltage of 10 V, photocurrents of
+$(13.84 \pm 0.16)$ nA and $(14.34 \pm 0.14)$ nA
+and ON/OFF ratios of $14.02 \pm 0.45$ and
+$7.40 \pm 0.21$ were obtained for the bar-coated
+and spin-coated devices, respectively.
+
+Despite the higher morphological uniformity of the
+spin-coated film, the bar-coated device exhibited
+a significantly higher ON/OFF ratio due to its
+lower dark current.
+\end{abstract}
+
+\section{Introduction}
+The aim of this experiment is to fabricate and characterize
+a photodetector based on a polycrystalline $\mathrm{PEA_2PbBr_4}$ perovskite thin film deposited on interdigitated metal electrodes on a glass substrate.
+The active material, $\mathrm{PEA_2PbBr_4}$, where PEA stands for phenethylammonium, is an hybrid (organic--inorganic) semiconductor with an energy band gap $E_g = 2.9$~eV \cite{perovskite}.
+A schematic rappresentation of the photodetector is shown in Fig.\ref{fig:device} \cite{handout}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.50\textwidth]{photodetector_scheme.png}
+    \caption{Schematic structure of the photodetector, consisting of a glass substrate, interdigitated metal electrodes and a polycrystalline $\mathrm{PEA_2PbBr_4}$ perovskite thin film as active layer.}
+    \label{fig:device}
+\end{figure}
+
+The operating principle of the device is based on
+photoconductivity. Photons with an energy greater than
+or equal to the band gap can excite electrons from the
+valence band to the conduction band, generating
+electron--hole pairs. The corresponding wavelength
+condition is
+\begin{equation}
+    \lambda \leq \lambda_c = \frac{hc}{E_g}
+    \simeq 428\,\mathrm{nm}
+    \label{eq:threshold}
+\end{equation}
+making the material suitable for ultraviolet light detection.
+
+The resulting increase in the density of mobile charge
+carriers increases the electrical conductivity of the
+semiconductor, thus reducing the electrical resistance
+of the device. Assuming ohmic behaviour, the I--V
+characteristic under illumination therefore has a higher
+slope than in dark conditions.
+
+While, at a fixed applied voltage between the electrodes, the presence
+of light can be detected by measuring the increase in
+electrical current.
+
+The photodetector can be characterized by the photocurrent, defined as the difference between the current measured under illumination and in dark conditions:
+\begin{equation}
+    I_{\mathrm{ph}} = I_{\mathrm{light}} - I_{\mathrm{dark}}
+    \label{eq:iph}
+\end{equation}
+
+Another important parameter is the ON/OFF ratio
+defined as
+\begin{equation}
+    \mathrm{ON/OFF} =
+    \frac{|I_{\mathrm{light}}|}{|I_{\mathrm{dark}}|}
+    \label{eq:on_off}
+\end{equation}
+which quantifies the contrast between the illuminated
+and dark conditions.
+
+The main objective of this experiment is therefore to
+fabricate two photodetectors using two different deposition
+techniques: spin coating and bar coating.
+And then, characterize the two devices by optical microscopy
+and by acquiring their I--V and I--t characteristics, in order to extract 
+the photocurrent and ON/OFF ratio.
+
+
+\section{Experimental procedure}
+
+\subsection{Substrate preparation}
+
+The fabrication process starts with the preparation of a
+$25 \times 25\,\mathrm{mm}^2$ glass substrate.
+A clean surface is essential to ensure uniform deposition
+of the subsequent layers.
+
+The substrates had been previously cleaned through three
+sequential ultrasonic baths in acetone, isopropanol (IPA)
+and distilled water, for 10 minutes in each solvent
+\cite{handout}.
+
+The substrates were then dried under a nitrogen flow and
+heated on a hot plate at $110\,^\circ$C for 10 minutes
+to remove adsorbed water and improve photoresist adhesion.
+Finally, the surface was visually inspected for residual
+contamination.
+
+\subsection{Photolithography}
+Photolithography is a technique used to define the geometry of the
+metal electrodes on the glass substrate.
+
+\paragraph{Photoresist deposition.}
+A volume of 450 $\mu$L of positive photoresist (S1818)
+was deposited at the center of the glass substrate.
+The photoresist film was then formed by spin coating:
+the substrate was rotated at 4000 rpm for 60 s,
+with a ramp time of 1 s, to spread the solution over
+the surface and remove the excess, forming a thin
+and uniform layer, as shown schematically in
+Fig. \ref{fig:photoresist_deposition}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fab_1.png}
+    \caption{Photoresist deposition on the glass substrate
+    and formation of a uniform thin film by spin coating.}
+    \label{fig:photoresist_deposition}
+\end{figure}
+
+The procedure was performed under yellow light since
+S1818 is sensitive to blue and ultraviolet light.
+Finally, the substrate was heated at $110\,^\circ$C
+for 1 minute to remove residual solvent.
+
+\paragraph{Photoresist writing.}
+The sample was then placed in a microwriter, which uses
+a light beam to selectively expose the photoresist in
+the regions corresponding to the desired electrode pattern,
+as illustrated in Fig. \ref{fig:photoresist_writing}.
+Since the exposed regions of a positive photoresist become
+more soluble in the developer, they can be selectively
+removed in the subsequent development step.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{fab_2.png}
+    \caption{Selective exposure of the positive photoresist
+    using a microwriter. The exposed regions become more
+    soluble in the developer.}
+    \label{fig:photoresist_writing}
+\end{figure}
+
+The exposure dose was 230 mJ/cm$^2$, with a writing
+resolution of 5 $\mu$m for the contact pads and
+1 $\mu$m for the interdigitated electrodes.
+
+\paragraph{Development.}
+The substrate was immersed in MF-319 developer
+for 45 s to remove the exposed regions of the photoresist.
+The sample was subsequently rinsed with deionized water
+for 45 s and dried under a nitrogen flow.
+At the end of the process, the glass surface was exposed
+only in the regions where the metal electrodes would be
+deposited, while the rest remained covered by the photoresist,
+as shown in Fig. \ref{fig:photoresist_development}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fab_3.png}
+    \caption{Removal of the exposed photoresist regions
+    in the MF-319 developer, leaving the underlying
+    glass surface exposed for subsequent metal deposition.}
+    \label{fig:photoresist_development}
+\end{figure}
+
+\subsection{Metal Deposition and Lift-off}
+
+\paragraph{Metal evaporation.}
+Chromium (Cr) and gold (Au) were sequentially deposited
+by thermal evaporation under ultra-high vacuum (UHV).
+The metals were heated until they evaporated and
+condensed on the sample surface, covering both the
+exposed glass and the remaining photoresist, as shown
+in Fig. \ref{fig:metal_liftoff}(a).
+Chromium was deposited first to improve adhesion to
+the glass, while gold provided a highly conductive
+electrical contact.
+
+\paragraph{Lift-off.}
+The sample was immersed in acetone for at least 4 hours
+to dissolve the remaining photoresist and remove the
+metal deposited on top of it. Only the metal deposited
+directly on the glass remained, forming the desired
+interdigitated electrodes, as schematically illustrated
+in Fig. \ref{fig:metal_liftoff}(b).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fab_4.png}
+        \caption{Metal evaporation}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fab_5.png}
+        \caption{Lift-off}
+    \end{subfigure}
+    \caption{Schematic representation of metal deposition
+    and lift-off: (a) deposition of Cr and Au over the
+    patterned photoresist and exposed glass; (b) removal
+    of the remaining photoresist and overlying metal,
+    leaving only the metal deposited directly on the glass.}
+    \label{fig:metal_liftoff}
+\end{figure}
+
+\subsection{Perovskite Deposition}
+After the fabrication of the metal electrodes, the
+perovskite layer was deposited.
+
+A precursor solution was prepared by dissolving
+PEABr (2 M) and $\mathrm{PbBr_2}$ (1 M) in
+N,N-dimethylformamide (DMF).
+When the solvent evaporates, PEABr and $\mathrm{PbBr_2}$
+form solid $\mathrm{PEA_2PbBr_4}$, which constitutes
+the active layer of the photodetector.
+
+Before deposition of the precursor solution, both
+substrates were treated with air plasma for 5 minutes
+to improve surface wettability and facilitate the
+spreading of the solution.
+
+The precursor solution was then deposited under a nitrogen
+atmosphere using two different techniques: bar coating
+and spin coating.
+
+\paragraph{Bar coating.}
+A volume of 20 $\mu$L of precursor solution was deposited
+on the substrate, which was maintained at $110\,^\circ$C.
+A coating bar was then moved across the substrate at a
+constant speed of 0.25 cm/s, spreading the solution
+and forming a thin liquid film, as schematically shown
+in Fig. \ref{fig:perovskite_deposition}(a).
+The high temperature promoted solvent evaporation
+and perovskite crystallization.
+
+\paragraph{Spin coating.}
+A volume of 40 $\mu$L of precursor solution was deposited
+at the center of the substrate. The spin coating process
+consisted of two steps: a rotation at 800 rpm for 5 s
+to spread the solution, followed by a rotation at
+2000 rpm for 45 s to remove the excess solution
+and form a thin film, as illustrated in
+Fig. \ref{fig:perovskite_deposition}(b).
+
+During the last 35 s of rotation, chlorobenzene
+was added as an antisolvent.
+This reduced the solubility of the precursors,
+promoting rapid crystallization of the perovskite.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fab_7.png}
+        \caption{Bar coating}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fab_6.png}
+        \caption{Spin coating}
+    \end{subfigure}
+    \caption{Schematic representation of the two perovskite
+    deposition techniques: (a) spreading of the precursor
+    solution using a coating bar; (b) spreading of the
+    precursor solution by substrate rotation.}
+    \label{fig:perovskite_deposition}
+\end{figure}
+
+After deposition, both samples were annealed at
+$110\,^\circ$C for 10 minutes to remove residual solvent
+and promote crystallization. Finally, the contact pads
+were cleaned with IPA to ensure good electrical contact
+during the subsequent characterization.
+
+\subsection{Data Acquisition}
+Once the two photodetectors had been fabricated,
+both devices were characterized optically and electrically.
+
+\paragraph{Optical characterization.}
+Both samples were observed under an optical microscope
+at magnifications of $5\times$ and $10\times$.
+Images were acquired to compare the morphology,
+uniformity and surface coverage of the perovskite films
+obtained with the two deposition techniques.
+
+\paragraph{Electrical characterization.}
+Each sample was placed inside a black box, and the
+metal electrodes were connected to an electrmeter.
+A light source with a wavelength of 385 nm, supplied
+with a current of 25 mA and a voltage of 34 V, was
+used to illuminate the perovskite layer.
+
+Two types of electrical measurements were performed
+for both samples.
+
+First, the current was measured as a function of the
+applied voltage (I--V), from $-10$ V to $+10$ V,
+with a voltage step of 0.2 V and a delay of 3 s
+at each step, both in dark conditions and under
+illumination.
+The current was also measured as a function of time
+(I--t) at a constant applied voltage of $V = 10$ V,
+while the light source was periodically switched on
+and off with a period of approximately 22 s
+(11 s ON and 11 s OFF).
+The current was recorded at intervals of 0.2 s,
+corresponding to a sampling frequency of 5 Hz.
+Six illumination cycles were recorded for the
+bar-coated sample and nine for the spin-coated sample,
+with a total acquisition time of approximately
+150 s and 213 s, respectively.
+
+\subsection{Data Analysis}
+The electrical measurements were analysed using Python. The I--V curves were plotted to qualitatively compare the electrical response of the two devices in dark conditions and under illumination to verify their agreement with the expected behaviour. No further analysis was performed on these curves.
+
+For the I--t measurements, a 5 s interval was selected
+within each ON and OFF region, excluding the switching
+transitions. The average current was calculated for
+each interval, obtaining $I_{\mathrm{light}}$ and
+$I_{\mathrm{dark}}$ for each cycle.
+
+The uncertainty associated with each average current
+was estimated as the standard error:
+\begin{equation}
+    \Delta I = \frac{\sigma_I}{\sqrt{N}}
+\end{equation}
+where $\sigma_I$ is the standard deviation of the
+current values and $N$ is the number of data points
+within the selected interval.
+
+The photocurrent and the ON/OFF ratio were then calculated
+for each cycle using Eqs. \ref{eq:iph} and \ref{eq:on_off},
+respectively. The associated uncertainties were calculated by error
+propagation:
+
+\begin{equation}
+    \Delta I_{\mathrm{ph}} =
+    \sqrt{
+        (\Delta I_{\mathrm{light}})^2 +
+        (\Delta I_{\mathrm{dark}})^2
+    }
+\end{equation}
+
+\begin{equation}
+    \Delta(\mathrm{ON/OFF}) =
+    \mathrm{ON/OFF}
+    \sqrt{
+        \left(\frac{\Delta I_{\mathrm{light}}}
+        {I_{\mathrm{light}}}\right)^2 +
+        \left(\frac{\Delta I_{\mathrm{dark}}}
+        {I_{\mathrm{dark}}}\right)^2
+    }
+\end{equation}
+
+All instrumental uncertainties were neglected.
+
+
+\section{Results and Discussion}
+\subsection{Optical Characterization}
+
+The images obtained using the optical microscop are shown in Fig.~\ref{fig:bar} for bar-coating photodetector and Fig. \ref{fig:spin} for spin-coating photodetector.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{microscope_bar_5X.jpg}
+    \includegraphics[width=0.48\textwidth]{microscope_bar_10X.jpg}
+    \caption{Bar-coated perovskite film at 5$\times$ (left)
+    and 10$\times$ (right) magnification.}
+    \label{fig:bar}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{microscope_spin_5X.jpg}
+    \includegraphics[width=0.48\textwidth]{microscope_spin_10X.jpg}
+    \caption{Spin-coated perovskite film at 5$\times$ (left)
+    and 10$\times$ (right) magnification.}
+    \label{fig:spin}
+\end{figure}
+
+The two films show clear morphological differences.
+The bar-coated film presents large variations in color
+across the surface and a large visible defect, suggesting a non-uniform deposition of the perovskite over the substrate.
+
+The spin-coated film shows a more uniform color
+distribution and fewer visible defects.
+
+For the investigated samples, the optical microscope
+images suggest that spin coating produced a more
+uniform perovskite film than bar coating.
+
+\subsection{Electrical Characterization}
+\subsubsection*{Bar coating}
+The current-voltage characteristics of the bar-coated device for both dark and light acquisitions are shown in Fig.~\ref{fig:IV_bar}.
+
+% Bar coating - I(V)
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{IV_bar.png}
+    \caption{Current-voltage characteristics of the bar-coated
+    photodetector in dark and illuminated conditions.}
+    \label{fig:IV_bar}
+\end{figure}
+
+The I--V curve under illumination shows a clearly
+higher slope than the dark curve, indicating an
+increase in conductivity, as expected for a
+photoconductive device. Although some deviations
+from linearity are observed, the curves are
+qualitatively consistent with the ohmic approximation.
+
+The current measured as a function of time is shown in Fig.~\ref{fig:It_bar}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{It_bar.png}
+    \caption{Current-time characteristic of the bar-coated
+    photodetector at a constant applied voltage of 10 V.}
+    \label{fig:It_bar}
+\end{figure}
+
+The corresponding values of dark current, illuminated
+current, photocurrent and ON/OFF ratio are reported
+in Tab.~\ref{tab:photocurrent_bar} together with their statistichal uncertainties.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccccc}
+        \toprule
+        Cycle & $I_{\mathrm{dark}}$ (nA) & $I_{\mathrm{light}}$ (nA)
+        & $I_{\mathrm{ph}}$ (nA) & ON/OFF \\
+        \midrule
+        1 & $1.431 \pm 0.005$ & $15.984 \pm 0.015$ & $14.552 \pm 0.016$ & $11.166 \pm 0.037$ \\
+        2 & $1.258 \pm 0.001$ & $15.623 \pm 0.009$ & $14.365 \pm 0.009$ & $12.417 \pm 0.015$ \\
+        3 & $1.174 \pm 0.001$ & $15.347 \pm 0.007$ & $14.173 \pm 0.007$ & $13.072 \pm 0.013$ \\
+        4 & $1.115 \pm 0.001$ & $15.116 \pm 0.008$ & $14.001 \pm 0.008$ & $13.562 \pm 0.012$ \\
+        5 & $1.061 \pm 0.001$ & $14.885 \pm 0.007$ & $13.824 \pm 0.007$ & $14.033 \pm 0.012$ \\
+        6 & $1.017 \pm 0.001$ & $14.701 \pm 0.007$ & $13.684 \pm 0.007$ & $14.455 \pm 0.010$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Dark current, illuminated current, photocurrent
+    and ON/OFF ratio of the bar-coated photodetector for
+    six illumination cycles at a constant applied voltage
+    of 10 V. The uncertainties are statistical.}
+    \label{tab:photocurrent_bar}
+\end{table}
+
+Both the dark and illuminated currents progressively
+decrease over the six illumination cycles, resulting
+in a decrease in photocurrent and an increase in the
+ON/OFF ratio.
+Both quantities show a tendency towards stabilization,
+with relative variations between the last two cycles
+of approximately 1\% and 3\%, respectively.
+
+To obtain representative values of the photocurrent
+and ON/OFF ratio, the results of the last three cycles
+were averaged, taking their standard deviation as
+the associated uncertainty.
+The final values are reported in Tab.~\ref{tab:final_bar}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cc}
+        \toprule
+        $I_{\mathrm{ph}}$ (nA) & ON/OFF \\
+        \midrule
+        $13.84 \pm 0.16$ & $14.02 \pm 0.45$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Final photocurrent and ON/OFF ratio
+    of the bar-coated photodetector.}
+    \label{tab:final_bar}
+\end{table}
+
+\subsection*{Spin coating}
+The current-voltage characteristics measured in dark
+and illuminated conditions are shown in
+Fig.~\ref{fig:IV_spin}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{IV_spin.png}
+    \caption{Current-voltage characteristics of the spin-coated
+    photodetector in dark and illuminated conditions.}
+    \label{fig:IV_spin}
+\end{figure}
+As for the bar-coated device, the I--V curve under
+illumination shows a higher slope than the dark curve,
+as expected for a photoconductive device.
+However, more pronounced deviations from linearity
+are observed, making the ohmic approximation less
+appropriate in this case.
+
+Compared to the bar-coated device, higher current
+magnitudes are generally observed in both dark
+and illuminated conditions, indicating a higher
+conductance of the spin-coated device.
+
+The current measured as a function of time is shown in Fig.~\ref{fig:It_bar}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{It_spin.png}
+    \caption{Current-time characteristic of the spin-coated
+    photodetector at a constant applied voltage of 1 V.}
+    \label{fig:It_spin}
+\end{figure}
+As for the bar-coated device, an increase in
+conductivity is observed under illumination.
+However, the I--V curves show more pronounced
+deviations from linearity, particularly at
+positive voltages.
+
+The dark current, illuminated current, photocurrent
+and ON/OFF ratio obtained for each cycle are reported
+in Tab.~\ref{tab:photocurrent}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccccc}
+        \toprule
+        Cycle & $I_{\mathrm{dark}}$ (nA) & $I_{\mathrm{light}}$ (nA)
+        & $I_{\mathrm{ph}}$ (nA) & ON/OFF \\
+        \midrule
+        1 & $2.919 \pm 0.004$ & $19.436 \pm 0.030$ & $16.517 \pm 0.031$ & $6.659 \pm 0.014$ \\
+        2 & $2.945 \pm 0.005$ & $19.288 \pm 0.006$ & $16.343 \pm 0.008$ & $6.548 \pm 0.010$ \\
+        3 & $2.821 \pm 0.003$ & $18.723 \pm 0.009$ & $15.903 \pm 0.010$ & $6.638 \pm 0.008$ \\
+        4 & $2.674 \pm 0.003$ & $17.971 \pm 0.013$ & $15.297 \pm 0.013$ & $6.720 \pm 0.008$ \\
+        5 & $2.541 \pm 0.002$ & $17.293 \pm 0.003$ & $14.753 \pm 0.004$ & $6.807 \pm 0.006$ \\
+        6 & $2.426 \pm 0.002$ & $16.949 \pm 0.002$ & $14.523 \pm 0.003$ & $6.985 \pm 0.006$ \\
+        7 & $2.333 \pm 0.002$ & $16.838 \pm 0.003$ & $14.505 \pm 0.003$ & $7.216 \pm 0.005$ \\
+        8 & $2.238 \pm 0.002$ & $16.488 \pm 0.006$ & $14.251 \pm 0.007$ & $7.368 \pm 0.006$ \\
+        9 & $2.153 \pm 0.001$ & $16.430 \pm 0.007$ & $14.276 \pm 0.007$ & $7.630 \pm 0.005$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Dark current, illuminated current, photocurrent
+    and ON/OFF ratio of the spin-coated photodetector for
+    nine illumination cycles at a constant applied voltage
+    of 10 V. The uncertainties are statistical.}
+    \label{tab:photocurrent}
+\end{table}
+
+Both the dark and illuminated currents show an overall
+decreasing trend over the nine illumination cycles,
+resulting in a gradual decrease in photocurrent and
+an overall increase in the ON/OFF ratio.
+
+The photocurrent shows a tendency towards stabilization,
+with a relative variation of approximately 0.2\% between
+the last two cycles. The ON/OFF ratio, instead, continues
+to increase, without reaching a stable value.
+
+As for the bar-coated device, the final values of
+the photocurrent and ON/OFF ratio were obtained by
+averaging the results of the last three cycles,
+taking their standard deviation as the associated
+uncertainty. The results are reported in
+Tab.~\ref{tab:final_spin}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cc}
+        \toprule
+        $I_{\mathrm{ph}}$ (nA) & ON/OFF \\
+        \midrule
+        $14.34 \pm 0.14$ & $7.40 \pm 0.21$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Final photocurrent and ON/OFF ratio
+    of the spin-coated photodetector.}
+    \label{tab:final_spin}
+\end{table}
+
+
+
+
+\section*{Conclusion}
+Two photoconductive devices based on
+$\mathrm{PEA_2PbBr_4}$ were fabricated using bar
+coating and spin coating and characterized
+optically and electrically.
+
+The optical characterization revealed a more uniform
+perovskite film for the spin-coated device.
+Both devices exhibited the expected photoconductive
+behaviour, although the bar-coated device showed
+smaller deviations from the ohmic approximation.
+
+At an applied voltage of 10 V, a photocurrent of
+$(13.84 \pm 0.16)$ nA and an ON/OFF ratio of
+$14.02 \pm 0.45$ were obtained for the bar-coated
+device, compared to $(14.34 \pm 0.14)$ nA and
+$7.40 \pm 0.21$ for the spin-coated device.
+
+Despite the better morphological uniformity of the
+spin-coated film, the two devices exhibited comparable
+photocurrents, while the lower dark current of the
+bar-coated device resulted in a significantly higher
+ON/OFF ratio.
+
+\begin{thebibliography}{9}
+
+\bibitem{perovskite}
+S. Cepić, A. Ciavatti, E. G. Campari and B. Fraboni,
+``Stability of PEA$_2$PbBr$_4$ Thin-Film Photodetectors
+under Thermal and Moisture Stress,''
+\textit{Advanced Electronic Materials},
+vol. 12, no. 16, e70505 (2026).
+doi: 10.1002/aelm.70505.
+
+\bibitem{handout}
+\textit{2D Bottom-up micro-fabrication and
+characterization of a photodetector},
+FAB Laboratory -- LAB CMP 2026--2027,
+University of Bologna.
+
+\end{thebibliography}
+
+
+\end{document}
